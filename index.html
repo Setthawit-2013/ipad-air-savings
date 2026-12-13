@@ -803,17 +803,39 @@
         }
 
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      .auth-screen{max-width:420px;margin:9vh auto 24px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+      .auth-screen h1{font-size:1.45rem;margin-bottom:8px}.auth-screen p{color:#6e6e73;font-size:.9rem;line-height:1.5;margin-bottom:16px}
+      .auth-screen label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}.auth-screen input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:1rem}
+      .auth-screen button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#0071e3;color:white;font-weight:700;font-size:1rem;cursor:pointer}
+      #authMessage{font-size:.85rem;margin-top:12px;color:#b42318;white-space:pre-wrap}.cloud-user{font-size:.72rem;color:#6e6e73;margin-top:4px}
+      .logout-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;color:#555;cursor:pointer}
+    </style>
 </head>
 <body>
 
-<div class="app-shell">
+<section id="authScreen" class="auth-screen">
+  <h1>iPad Air Savings</h1>
+  <p>เข้าสู่ระบบเพื่อเปิดข้อมูลออมเงินส่วนตัวของคุณ ข้อมูลจะซิงก์กับฐานข้อมูลออนไลน์เมื่อเชื่อมต่อสำเร็จ</p>
+  <form id="loginForm">
+    <label for="loginEmail">อีเมล</label>
+    <input id="loginEmail" type="email" autocomplete="username" required placeholder="อีเมลที่ใช้สร้างบัญชี">
+    <label for="loginPassword">รหัสผ่าน</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน">
+    <button type="submit" id="loginButton">เข้าสู่ระบบ</button>
+  </form>
+  <div id="authMessage">กำลังตรวจสอบการตั้งค่าระบบ...</div>
+</section>
+
+<div class="app-shell" id="appShell" style="display:none">
     <!-- Top Header -->
     <header class="top-bar">
         <div>
             <div class="brand-title">iPad Air Savings</div>
-            <div class="brand-sub">เริ่มแผน 14 ธ.ค. 2026 • เป้าหมาย 400 วันเรียน</div>
+            <div class="brand-sub">เริ่มแผน 14 ธ.ค. 2026 • เป้าหมาย 400 วันเรียน</div><div class="cloud-user" id="cloudUser"></div>
         </div>
-        <div class="streak-badge" id="streakText">ต่อเนื่อง 0 วัน</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="streak-badge" id="streakText">ต่อเนื่อง 0 วัน</div><button class="logout-btn" onclick="signOutApp()">ออกจากระบบ</button></div>
     </header>
 
     <!-- Install Strip: GitHub Pages uses HTTPS -->
@@ -1122,6 +1144,136 @@
 </div>
 
 <script>
+    // Supabase connection: replace only these two placeholders with your own Project URL and Publishable key.
+    // Never put a Supabase Secret/service_role key in this public HTML file.
+    const SUPABASE_URL = 'https://fvuxnxmjhwjtcyrkaxjg.supabase.co/rest/v1/';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rj9giQqUpGr1qxQZ7w-7tA_T94erGlh';
+    const supabaseConfigured = window.supabase && SUPABASE_URL.startsWith('https://') &&
+      SUPABASE_URL.endsWith('.supabase.co') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+    const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+    let cloudSyncEnabled = false;
+    let currentUserId = null;
+
+    function setAuthMessage(message, isError = true) {
+      const el = document.getElementById('authMessage');
+      if (el) { el.textContent = message; el.style.color = isError ? '#b42318' : '#248a3d'; }
+    }
+
+    async function signOutApp() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
+      else location.reload();
+    }
+
+    async function uploadLocalDataIfCloudEmpty() {
+      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+        supabaseClient.from('savings_settings').select('user_id').limit(1),
+        supabaseClient.from('savings_transactions').select('id').limit(1),
+        supabaseClient.from('friend_reminders').select('id').limit(1),
+        supabaseClient.from('exchange_records').select('id').limit(1)
+      ]);
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+
+      if (!settingsRes.data.length) {
+        const { error } = await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
+        if (error) throw error;
+      }
+      if (!txRes.data.length && appData.transactions.length) await pushSavingsTransactions();
+      if (!remindersRes.data.length && friendReminders.length) await pushFriendReminders();
+      if (!exchangeRes.data.length && exchangeRecords.length) await pushExchangeRecords();
+    }
+
+    async function loadCloudData() {
+      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+        supabaseClient.from('savings_settings').select('*').eq('user_id', currentUserId).maybeSingle(),
+        supabaseClient.from('savings_transactions').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false}),
+        supabaseClient.from('friend_reminders').select('*').eq('user_id', currentUserId).order('due_at', {ascending:true}),
+        supabaseClient.from('exchange_records').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false})
+      ]);
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+      if (settingsRes.data) appData.target = Number(settingsRes.data.target);
+      if (txRes.data.length) appData.transactions = txRes.data.map(x => ({
+        id: x.legacy_id ?? Date.parse(x.created_at), amount:Number(x.amount), note:x.note, type:x.type,
+        isSchoolDay:!!x.is_school_day, date:x.date_label || new Date(x.created_at).toLocaleString('th-TH'),
+        dayKey:x.day_key || new Date(x.created_at).toISOString().slice(0,10)
+      }));
+      if (remindersRes.data.length) friendReminders = remindersRes.data.map(x => ({
+        id:x.id, name:x.friend_name, amount:Number(x.amount), direction:x.direction,
+        dueAt:x.due_at, note:x.note || '', completed:!!x.completed, createdAt:x.created_at
+      }));
+      if (exchangeRes.data.length) exchangeRecords = exchangeRes.data.map(x => ({
+        id:x.id, person:x.person, cash:Number(x.cash), fee:Number(x.fee), transfer:Number(x.transfer),
+        date:x.exchange_date, createdAt:x.created_at
+      }));
+      localStorage.setItem('ipadGoalDataV2', JSON.stringify(appData));
+      localStorage.setItem(FRIEND_REMINDER_KEY, JSON.stringify(friendReminders));
+      localStorage.setItem(EXCHANGE_RECORD_KEY, JSON.stringify(exchangeRecords));
+      render(); renderFriendFinance();
+    }
+
+    async function pushSavingsTransactions() {
+      const rows = appData.transactions.map(t => ({
+        user_id:currentUserId, legacy_id:Number(t.id), amount:Number(t.amount), note:String(t.note||''),
+        type:String(t.type||'custom'), is_school_day:!!t.isSchoolDay, date_label:String(t.date||''),
+        day_key:t.dayKey || null
+      }));
+      if (rows.length) { const {error} = await supabaseClient.from('savings_transactions').upsert(rows,{onConflict:'user_id,legacy_id'}); if(error) throw error; }
+    }
+    async function pushFriendReminders() {
+      const rows = friendReminders.map(x => ({id:x.id,user_id:currentUserId,friend_name:x.name,amount:Number(x.amount),direction:x.direction,due_at:x.dueAt,note:x.note||'',completed:!!x.completed}));
+      if(rows.length){const {error}=await supabaseClient.from('friend_reminders').upsert(rows);if(error)throw error;}
+    }
+    async function pushExchangeRecords() {
+      const rows = exchangeRecords.map(x => ({id:x.id,user_id:currentUserId,person:x.person||'',cash:Number(x.cash),fee:Number(x.fee),transfer:Number(x.transfer),exchange_date:x.date}));
+      if(rows.length){const {error}=await supabaseClient.from('exchange_records').upsert(rows);if(error)throw error;}
+    }
+    async function syncAllToCloud() {
+      if (!cloudSyncEnabled || !currentUserId) return;
+      try {
+        const {error:settingsError}=await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
+        if(settingsError) throw settingsError;
+        await pushSavingsTransactions(); await pushFriendReminders(); await pushExchangeRecords();
+      } catch (e) { console.error('Cloud sync failed:',e); showToast('ซิงก์ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ต'); }
+    }
+
+    async function initializeCloudApp() {
+      const appShell = document.getElementById('appShell');
+      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ใส่ Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
+      setAuthMessage('กำลังตรวจสอบบัญชี...', false);
+      const {data:{session},error} = await supabaseClient.auth.getSession();
+      if (error) { setAuthMessage('ตรวจสอบบัญชีไม่สำเร็จ: '+error.message); return; }
+      if (!session) { setAuthMessage('กรุณาเข้าสู่ระบบด้วยบัญชีที่สร้างไว้ใน Supabase', false); return; }
+      currentUserId = session.user.id;
+      document.getElementById('authScreen').style.display='none';
+      appShell.style.display='block';
+      document.getElementById('cloudUser').textContent='ออนไลน์: '+session.user.email;
+      try {
+        await uploadLocalDataIfCloudEmpty();
+        await loadCloudData();
+        cloudSyncEnabled = true;
+        setAuthMessage('',false);
+        showToast('เชื่อมต่อฐานข้อมูลแล้ว');
+      } catch(e) {
+        cloudSyncEnabled = false;
+        appShell.style.display='none';
+        document.getElementById('authScreen').style.display='block';
+        setAuthMessage('เชื่อมต่อฐานข้อมูลไม่สำเร็จ: '+e.message+' กรุณาตรวจ SQL/RLS และการตั้งค่า');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ตั้งค่า Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
+      const email=document.getElementById('loginEmail').value.trim();
+      const password=document.getElementById('loginPassword').value;
+      const button=document.getElementById('loginButton'); button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ...';
+      const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+      button.disabled=false; button.textContent='เข้าสู่ระบบ';
+      if(error){setAuthMessage('เข้าสู่ระบบไม่สำเร็จ: '+error.message);return;}
+      await initializeCloudApp();
+    });
+
     // PWA setup: manifest, icons and service worker are real files at the GitHub Pages site root.
     (function initPWA() {
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -1209,6 +1361,7 @@
     function saveData() {
         localStorage.setItem('ipadGoalDataV2', JSON.stringify(appData));
         render();
+        syncAllToCloud();
     }
 
     function addTransaction(amount, note, type, isSchoolDay = false) {
@@ -1257,6 +1410,7 @@
     function deleteItem(id) {
         if (confirm('ลบรายการนี้ใช่หรือไม่?')) {
             appData.transactions = appData.transactions.filter(t => t.id !== id);
+            if (cloudSyncEnabled) supabaseClient.from('savings_transactions').delete().eq('user_id', currentUserId).eq('legacy_id', Number(id));
             saveData();
             showToast('ลบรายการแล้ว');
         }
@@ -1392,11 +1546,13 @@
     function saveFriendReminders() {
         localStorage.setItem(FRIEND_REMINDER_KEY, JSON.stringify(friendReminders));
         renderFriendFinance();
+        syncAllToCloud();
     }
 
     function saveExchangeRecords() {
         localStorage.setItem(EXCHANGE_RECORD_KEY, JSON.stringify(exchangeRecords));
         renderFriendFinance();
+        syncAllToCloud();
     }
 
     function formatThaiDateTime(value) {
@@ -1449,6 +1605,7 @@
     function deleteFriendReminder(id) {
         if (!confirm('ต้องการลบนัดหมายนี้ใช่หรือไม่?')) return;
         friendReminders = friendReminders.filter(x => x.id !== id);
+        if (cloudSyncEnabled) supabaseClient.from('friend_reminders').delete().eq('user_id', currentUserId).eq('id', id);
         saveFriendReminders();
     }
 
@@ -1491,6 +1648,7 @@
     function deleteExchangeRecord(id) {
         if (!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
         exchangeRecords = exchangeRecords.filter(x => x.id !== id);
+        if (cloudSyncEnabled) supabaseClient.from('exchange_records').delete().eq('user_id', currentUserId).eq('id', id);
         saveExchangeRecords();
     }
 
@@ -1609,6 +1767,7 @@
 
     render();
     renderFriendFinance();
+    initializeCloudApp();
 </script>
 </body>
 </html>
