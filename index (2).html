@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2878F0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="iPad Goal">
+    <title>iPad Air Savings</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <style>
+        :root {
+            --bg: #fbfbfd;
+            --surface: #ffffff;
+            --surface-secondary: #f2f2f7;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
+            --border: rgba(0, 0, 0, 0.08);
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --accent-soft: rgba(0, 113, 227, 0.08);
+            --success: #248a3d;
+            --success-soft: #eaf6ed;
+            --danger: #d70015;
+            --danger-soft: #ffebeb;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            padding: 24px 16px 104px 16px;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        .streak-badge {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Install Banner */
+        .install-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            gap: 10px;
+        }
+        .install-strip.hidden { display: none; }
+        .install-strip-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+        .install-strip-text strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 0.82rem;
+        }
+        .btn-install-pill {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Views */
+        .view { display: none; }
+        .view.active { display: block; animation: fadeSlide 0.2s ease-out; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .card-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .text-action {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Balance Hero */
+        .hero-figure {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin: 2px 0 4px 0;
+        }
+
+        .hero-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .hero-unit {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .hero-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-secondary);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-boxes {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-box {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .stat-box-title {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .stat-box-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Quick Buttons */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .quick-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.15s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 68px;
+        }
+
+        .quick-btn:active {
+            transform: scale(0.98);
+            background: var(--surface-secondary);
+        }
+
+        .quick-btn-val {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .quick-btn-sub {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .quick-btn.featured {
+            grid-column: span 2;
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            align-items: center;
+            text-align: center;
+            min-height: 64px;
+        }
+
+        .quick-btn.featured .quick-btn-val {
+            color: #ffffff;
+        }
+
+        .quick-btn.featured .quick-btn-sub {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        /* Bonus Section */
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .preset-btn {
+            height: 38px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .preset-btn:active {
+            background: var(--surface-secondary);
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 8px;
+        }
+
+        .field {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            outline: none;
+            appearance: none;
+        }
+
+        .field:focus {
+            background: var(--surface);
+            border-color: var(--accent);
+        }
+
+        .select-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .select-wrap::after {
+            content: "";
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            border-right: 1.5px solid var(--text-secondary);
+            border-bottom: 1.5px solid var(--text-secondary);
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        .btn-primary-full {
+            width: 100%;
+            height: 44px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary-full:active {
+            background: var(--accent-hover);
+        }
+
+        /* Milestones */
+        .gear-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gear-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            border-radius: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .gear-card.completed {
+            background: var(--success-soft);
+            border-color: rgba(36, 138, 61, 0.25);
+        }
+
+        .gear-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .gear-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .gear-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .gear-tag {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .gear-card.completed .gear-tag {
+            background: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        /* History List */
+        .tx-list {
+            list-style: none;
+        }
+
+        .tx-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .tx-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .tx-left {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .tx-name {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tx-time {
+            font-size: 0.74rem;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        .tx-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .tx-val {
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tx-val.plus { color: var(--success); }
+        .tx-val.minus { color: var(--danger); }
+
+        .btn-del {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Settings List */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .menu-item span:last-child {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Bottom Navigation */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .dock-inner {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 8px 0 12px 0;
+        }
+
+        .dock-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-tertiary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .dock-btn.active {
+            color: var(--accent);
+        }
+
+        .dock-btn svg {
+            width: 21px;
+            height: 21px;
+            stroke-width: 1.9;
+        }
+
+
+        /* Friend reminders and exchange records */
+
+        .calendar-wrap { margin: 4px 0 16px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+        .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .calendar-head strong { font-size: .86rem; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+        .calendar-weekdays { margin-bottom: 6px; color: var(--text-secondary); font-size: .68rem; }
+        .calendar-day { min-height: 36px; border: 1px solid transparent; background: transparent; border-radius: 9px; color: var(--text-primary); font-size: .76rem; position: relative; cursor: pointer; }
+        .calendar-day.muted { color: var(--text-tertiary); opacity: .45; }
+        .calendar-day.today { border-color: var(--accent); }
+        .calendar-day.selected { background: var(--accent); color: white; }
+        .calendar-day.has-event::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); bottom: 3px; left: calc(50% - 2px); }
+        .calendar-day.selected.has-event::after { background: white; }
+        .friend-form { display: flex; flex-direction: column; gap: 10px; }
+        .friend-form label { display: block; font-size: .76rem; color: var(--text-secondary); margin-bottom: 5px; }
+        .friend-form .field { min-width: 0; }
+        .friend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .friend-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+        .friend-summary .stat-box { min-width: 0; }
+        .record-list { list-style: none; }
+        .record-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .record-item:last-child { border-bottom: 0; }
+        .record-main { min-width: 0; flex: 1; }
+        .record-title { font-size: .88rem; font-weight: 650; overflow-wrap: anywhere; }
+        .record-meta { color: var(--text-secondary); font-size: .74rem; margin-top: 3px; line-height: 1.45; }
+        .record-amount { white-space: nowrap; font-size: .88rem; font-weight: 700; }
+        .record-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .mini-action { border: 1px solid var(--border); background: var(--bg); color: var(--text-primary); border-radius: 8px; padding: 6px 9px; font-size: .72rem; cursor: pointer; }
+        .mini-action.danger { color: var(--danger); }
+        .status-pill { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: .68rem; font-weight: 650; background: var(--accent-soft); color: var(--accent); margin-top: 5px; }
+        .status-pill.done { background: var(--success-soft); color: var(--success); }
+        .calc-result { background: var(--surface-secondary); border-radius: 13px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .calc-result strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+        .helper-note { color: var(--text-secondary); font-size: .74rem; line-height: 1.5; }
+        .empty-state { color: var(--text-tertiary); font-size: .82rem; text-align: center; padding: 22px 8px; }
+        .dock-inner { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .dock-btn { font-size: .64rem; }
+        .dock-btn svg { width: 20px; height: 20px; }
+        @media (max-width: 360px) {
+            .dock-btn { font-size: .58rem; }
+            .dock-btn svg { width: 18px; height: 18px; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-80px);
+            background: var(--text-primary);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 500;
+            white-space: nowrap;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 400;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-dialog {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 22px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-dialog h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-dialog p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            height: 42px;
+            margin-top: 12px;
+            background: var(--text-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Color refresh: soft, clear accents without changing the app structure */
+        :root {
+            --accent: #2878f0;
+            --accent-hover: #1767dc;
+            --accent-soft: #eaf2ff;
+            --success: #15966a;
+            --success-soft: #e6f7ef;
+            --danger: #df5265;
+            --danger-soft: #fff0f1;
+            --purple: #8063d8;
+            --purple-soft: #f1edff;
+            --orange: #e88a32;
+            --orange-soft: #fff3e6;
+            --teal: #159eaa;
+            --teal-soft: #e7f8f8;
+        }
+        body {
+            background:
+                radial-gradient(ellipse at 8% 0%, rgba(76, 139, 255, .12), transparent 34%),
+                radial-gradient(ellipse at 100% 28%, rgba(131, 102, 224, .08), transparent 30%),
+                #f7f9ff;
+        }
+        .brand-title {
+            background: linear-gradient(100deg, #246fe5 0%, #765bd1 55%, #159eaa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .streak-badge {
+            background: linear-gradient(135deg, #fff8df, #fff0c2);
+            border-color: #f5dfa0;
+            color: #95610b;
+        }
+        .install-strip {
+            background: linear-gradient(110deg, #eaf3ff, #f2edff 58%, #e9f9f6);
+            border-color: #dce7ff;
+        }
+        .btn-install-pill, .btn-primary-full {
+            background: linear-gradient(110deg, #2878f0, #665bd8);
+            box-shadow: 0 5px 14px rgba(60, 103, 220, .18);
+        }
+        .btn-install-pill:active, .btn-primary-full:active { filter: brightness(.94); }
+        .card {
+            border-color: #e8edf7;
+            box-shadow: 0 7px 22px rgba(37, 61, 112, .055);
+        }
+        #view-home .card:nth-of-type(1) {
+            background: linear-gradient(145deg, #ffffff 0%, #f0f6ff 100%);
+            border-color: #dce9ff;
+        }
+        #view-home .card:nth-of-type(1) .hero-number { color: #246fe5; }
+        #view-home .card:nth-of-type(1) .bar-fill { background: linear-gradient(90deg, #2878f0, #20b5c7); }
+        #view-home .stat-boxes .stat-box:nth-child(1) { background: linear-gradient(135deg, #eaf3ff, #f4f8ff); }
+        #view-home .stat-boxes .stat-box:nth-child(2) { background: linear-gradient(135deg, #eaf9f4, #f4fcf8); }
+        #view-friends .card { background: linear-gradient(145deg, #ffffff, #f0fbff); border-color: #d9f0f5; }
+        #view-friends .calendar-wrap { background: linear-gradient(145deg, #f1f8ff, #f7f3ff); border-color: #dfe8fb; }
+        #view-friends .calendar-day.has-event::after { background: #159eaa; }
+        #view-friends .calendar-day.selected { background: linear-gradient(135deg, #168eaa, #2878f0); }
+        #view-friends .status-pill { background: #e5f5fb; color: #117b91; }
+        #view-friends .status-pill.done { background: #e6f7ef; color: #16865e; }
+        #view-exchange .card { background: linear-gradient(145deg, #ffffff, #fff8ef); border-color: #f6e6d3; }
+        #view-exchange .calc-result { background: linear-gradient(110deg, #fff0df, #fff7eb); }
+        #view-exchange .calc-result strong { color: #c87520; }
+        #view-plan .card { background: linear-gradient(145deg, #ffffff, #f6f2ff); border-color: #e8e0ff; }
+        #view-history .card { background: linear-gradient(145deg, #ffffff, #effaf7); border-color: #d9f0e8; }
+        .dock-inner { gap: 3px; padding: 8px 6px calc(10px + env(safe-area-inset-bottom)); }
+        .dock-btn { border-radius: 13px; padding: 5px 1px; transition: background .18s ease, color .18s ease; }
+        .dock-btn:nth-child(1) svg { color: #2878f0; }
+        .dock-btn:nth-child(2) svg { color: #159eaa; }
+        .dock-btn:nth-child(3) svg { color: #e88a32; }
+        .dock-btn:nth-child(4) svg { color: #8063d8; }
+        .dock-btn:nth-child(5) svg { color: #15966a; }
+        .dock-btn.active { background: #edf3ff; color: #246fe5; }
+        .dock-btn.active svg { stroke-width: 2.3; }
+        .field:focus { box-shadow: 0 0 0 3px rgba(40,120,240,.12); }
+        .mini-action { background: #f1f5ff; border-color: #dce7ff; }
+        .mini-action.danger { background: #fff1f2; border-color: #ffe0e4; }
+        .calendar-day.today { border-color: #2878f0; color: #246fe5; font-weight: 800; }
+        .calendar-day.selected.today { color: #fff; }
+        .gear-card.completed { background: linear-gradient(100deg, #e9f8f0, #f5fcf8); border-color: #ccebd9; }
+        .toast { background: linear-gradient(110deg, #253d72, #51469c); }
+        @media (max-width: 360px) {
+            .dock-btn { padding-left: 0; padding-right: 0; }
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      .auth-screen{max-width:420px;margin:9vh auto 24px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+      .auth-screen h1{font-size:1.45rem;margin-bottom:8px}.auth-screen p{color:#6e6e73;font-size:.9rem;line-height:1.5;margin-bottom:16px}
+      .auth-screen label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}.auth-screen input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:1rem}
+      .auth-screen button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#0071e3;color:white;font-weight:700;font-size:1rem;cursor:pointer}
+      #authMessage{font-size:.85rem;margin-top:12px;color:#b42318;white-space:pre-wrap}.cloud-user{font-size:.72rem;color:#6e6e73;margin-top:4px}
+      .logout-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;color:#555;cursor:pointer}
+    </style>
+</head>
+<body>
+
+<section id="authScreen" class="auth-screen">
+  <h1>iPad Air Savings</h1>
+  <p>เข้าสู่ระบบเพื่อเปิดข้อมูลออมเงินส่วนตัวของคุณ ข้อมูลจะซิงก์กับฐานข้อมูลออนไลน์เมื่อเชื่อมต่อสำเร็จ</p>
+  <form id="loginForm">
+    <label for="loginEmail">อีเมล</label>
+    <input id="loginEmail" type="email" autocomplete="username" required placeholder="อีเมลที่ใช้สร้างบัญชี">
+    <label for="loginPassword">รหัสผ่าน</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน">
+    <button type="submit" id="loginButton">เข้าสู่ระบบ</button>
+  </form>
+  <div id="authMessage">กำลังตรวจสอบการตั้งค่าระบบ...</div>
+</section>
+
+<div class="app-shell" id="appShell" style="display:none">
+    <!-- Top Header -->
+    <header class="top-bar">
+        <div>
+            <div class="brand-title">iPad Air Savings</div>
+            <div class="brand-sub">เริ่มแผน 14 ธ.ค. 2026 • เป้าหมาย 400 วันเรียน</div><div class="cloud-user" id="cloudUser"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="streak-badge" id="streakText">ต่อเนื่อง 0 วัน</div><button class="logout-btn" onclick="signOutApp()">ออกจากระบบ</button></div>
+    </header>
+
+    <!-- Install Strip: GitHub Pages uses HTTPS -->
+    <div id="installStrip" class="install-strip">
+        <div class="install-strip-text">
+            <strong>ติดตั้งเป็นแอปบนหน้าจอ</strong>
+            เปิดใช้งานเต็มจอจากหน้าจอหลักได้
+        </div>
+        <button id="installBtn" class="btn-install-pill" onclick="handleInstall()">ติดตั้งแอป</button>
+    </div>
+
+    <!-- TAB 1: HOME -->
+    <main id="view-home" class="view active">
+        <section class="card">
+            <div class="card-top" style="margin-bottom: 4px;">
+                <span class="card-label" style="color: var(--text-secondary); font-weight: 500;">ยอดเงินสะสมปัจจุบัน</span>
+                <button class="text-action" onclick="editTarget()">แก้เป้าหมาย</button>
+            </div>
+            <div class="hero-figure">
+                <span class="hero-number" id="currentAmount">0</span>
+                <span class="hero-unit">บาท</span>
+            </div>
+            <div class="hero-sub">
+                เป้าหมาย <span id="targetAmount">34,000</span> บาท • ขาดอีก <span id="remainingAmount">34,000</span> บาท
+            </div>
+
+            <div class="bar-track">
+                <div class="bar-fill" id="progressBar"></div>
+            </div>
+            <div class="bar-meta">
+                <span id="percentText">0.0%</span>
+                <span id="schoolDaysProgress">เก็บแล้ว 0 / 400 วันเรียน</span>
+            </div>
+
+            <div class="stat-boxes">
+                <div class="stat-box">
+                    <div class="stat-box-title">วันเรียนคงเหลือ</div>
+                    <div class="stat-box-val" id="countdownText">400 วัน</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-title">คาดว่าจะครบเป้าหมาย</div>
+                    <div class="stat-box-val" id="estDateText">ธ.ค. 2028</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">บันทึกประจำวัน (งบ 100 บาท)</span>
+            </div>
+            <div class="action-grid">
+                <button class="quick-btn" onclick="addTransaction(60, 'เงินเก็บประจำวัน', 'daily', true)">
+                    <span class="quick-btn-val">+60 บาท</span>
+                    <span class="quick-btn-sub">หักเก็บตอนเช้า</span>
+                </button>
+                <button class="quick-btn" onclick="addTransaction(15, 'เงินสำรองเหลือ', 'daily', false)">
+                    <span class="quick-btn-val">+15 บาท</span>
+                    <span class="quick-btn-sub">เหลือจากค่าขนม</span>
+                </button>
+                <button class="quick-btn featured" onclick="addTransaction(75, 'เก็บครบชุดประจำวัน (60+15)', 'daily', true)">
+                    <span class="quick-btn-val">+75 บาท — เก็บครบทั้งวัน</span>
+                    <span class="quick-btn-sub">รวมเงินเก็บหลัก 60 บาท และเงินสำรอง 15 บาท</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">เงินรางวัลและรายได้เสริม</span>
+            </div>
+            <div class="preset-row">
+                <button class="preset-btn" onclick="quickBonus(100, 'รายได้เสริม 100 บาท')">+100</button>
+                <button class="preset-btn" onclick="quickBonus(300, 'ค่าจ้างงานเสริม 300 บาท')">+300</button>
+                <button class="preset-btn" onclick="quickBonus(500, 'เงินรางวัลสโมสร 500 บาท')">+500</button>
+                <button class="preset-btn" onclick="quickBonus(1000, 'เงินรางวัล 1,000 บาท')">+1,000</button>
+            </div>
+            <div class="form-grid">
+                <div class="form-row-2">
+                    <input type="number" id="customAmount" class="field" placeholder="จำนวนเงิน (บาท)">
+                    <div class="select-wrap">
+                        <select id="customType" class="field">
+                            <option value="bonus">รางวัล / งานเสริม</option>
+                            <option value="daily">เงินออมทั่วไป</option>
+                        </select>
+                    </div>
+                </div>
+                <input type="text" id="customNote" class="field" placeholder="ระบุที่มา เช่น ชนะประกวดงานสโมสร">
+                <button class="btn-primary-full" onclick="addCustom()">บันทึกรายการ</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- TAB 2: GEAR MILESTONES -->
+    <main id="view-plan" class="view">
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">ความคืบหน้าชุดอุปกรณ์ (ปี 2028)</span>
+            </div>
+            <div class="gear-list" id="unlockList"></div>
+        </section>
+
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">สัดส่วนแหล่งที่มาของเงิน</span>
+            </div>
+            <div class="stat-boxes" style="margin-top: 0; padding-top: 0; border-top: none;">
+                <div class="stat-box">
+                    <div class="stat-box-title">เงินออมค่าขนม</div>
+                    <div class="stat-box-val" id="dailyTotal">0 บาท</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-title">เงินรางวัล / งานเสริม</div>
+                    <div class="stat-box-val" id="bonusTotal">0 บาท</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- TAB 3: HISTORY & SETTINGS -->
+    <main id="view-history" class="view">
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">ประวัติรายการ</span>
+                <button class="text-action" style="color: var(--danger);" onclick="withdrawMoney()">หักเงินออก</button>
+            </div>
+            <ul class="tx-list" id="historyList"></ul>
+        </section>
+
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">การตั้งค่าและสำรองข้อมูล</span>
+            </div>
+            <div class="menu-list">
+                <button class="menu-item" onclick="handleInstall()">
+                    <span>ติดตั้งแอปลงหน้าจอหลัก</span>
+                    <span>ติดตั้ง</span>
+                </button>
+                <button class="menu-item" onclick="exportData()">
+                    <span>คัดลอกข้อมูลสำรอง (เก็บใน Notes)</span>
+                    <span>คัดลอก</span>
+                </button>
+                <button class="menu-item" onclick="importData()">
+                    <span>กู้คืนข้อมูลจากรหัสสำรอง</span>
+                    <span>นำเข้า</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- SUPPLEMENTARY TAB: FRIEND REMINDERS -->
+    <main id="view-friends" class="view">
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">ปฏิทินติดตามเงิน</span>
+                <span class="status-pill">บันทึกในเครื่อง</span>
+            </div>
+            <div class="calendar-wrap">
+                <div class="calendar-head">
+                    <button class="mini-action" onclick="changeCalendarMonth(-1)" aria-label="เดือนก่อน">‹</button>
+                    <strong id="calendarMonthLabel">ปฏิทิน</strong>
+                    <button class="mini-action" onclick="changeCalendarMonth(1)" aria-label="เดือนถัดไป">›</button>
+                </div>
+                <div class="calendar-grid calendar-weekdays">
+                    <span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span>
+                </div>
+                <div class="calendar-grid" id="friendCalendarGrid"></div>
+                <p class="helper-note">จุดสีน้ำเงินหมายถึงวันที่มีนัดหมาย แตะวันที่เพื่อใส่ลงในแบบฟอร์ม</p>
+            </div>
+            <div class="friend-summary">
+                <div class="stat-box">
+                    <div class="stat-box-title">รายการที่ยังไม่เสร็จ</div>
+                    <div class="stat-box-val" id="pendingReminderCount">0 รายการ</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-title">ยอดที่ต้องติดตาม</div>
+                    <div class="stat-box-val" id="pendingReminderAmount">0 บาท</div>
+                </div>
+            </div>
+            <div class="friend-form">
+                <div>
+                    <label for="friendName">ชื่อเพื่อน</label>
+                    <input id="friendName" class="field" type="text" maxlength="50" placeholder="เช่น เพื่อน A">
+                </div>
+                <div class="friend-grid">
+                    <div>
+                        <label for="friendAmount">จำนวนเงิน (บาท)</label>
+                        <input id="friendAmount" class="field" type="number" min="1" step="1" placeholder="100">
+                    </div>
+                    <div>
+                        <label for="friendDirection">ประเภท</label>
+                        <select id="friendDirection" class="field">
+                            <option value="collect">เพื่อนคืนเงินให้เรา</option>
+                            <option value="repay">เราคืนเงินให้เพื่อน</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="friendDue">วันและเวลานัดหมาย</label>
+                    <input id="friendDue" class="field" type="datetime-local">
+                </div>
+                <div>
+                    <label for="friendNote">หมายเหตุ (ไม่บังคับ)</label>
+                    <input id="friendNote" class="field" type="text" maxlength="100" placeholder="เช่น นัดคืนหลังเลิกเรียน">
+                </div>
+                <button class="btn-primary-full" onclick="addFriendReminder()">บันทึกนัดหมาย</button>
+            </div>
+        </section>
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">รายการนัดหมายทั้งหมด</span>
+            </div>
+            <ul class="record-list" id="friendReminderList">
+                <li class="empty-state">ยังไม่มีรายการนัดหมาย</li>
+            </ul>
+            <p class="helper-note">รุ่นนี้บันทึกนัดหมายไว้ในเบราว์เซอร์เครื่องนี้ก่อน ยังไม่ส่ง Push Notification เมื่อปิดแอป</p>
+        </section>
+    </main>
+
+    <!-- SUPPLEMENTARY TAB: EXCHANGE RECORDS -->
+    <main id="view-exchange" class="view">
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">บันทึกรายการเงินสด / เงินโอน</span>
+                <span class="status-pill">เครื่องคำนวณและบันทึก</span>
+            </div>
+            <div class="friend-form">
+                <div>
+                    <label for="exchangePerson">ชื่อผู้ทำรายการ</label>
+                    <input id="exchangePerson" class="field" type="text" maxlength="50" placeholder="ชื่อเพื่อน">
+                </div>
+                <div class="friend-grid">
+                    <div>
+                        <label for="cashReceived">เงินสดที่ได้รับ (บาท)</label>
+                        <input id="cashReceived" class="field" type="number" min="0" step="0.01" placeholder="100" oninput="updateExchangePreview()">
+                    </div>
+                    <div>
+                        <label for="serviceFee">ค่าบริการที่ตกลง (บาท)</label>
+                        <input id="serviceFee" class="field" type="number" min="0" step="0.01" placeholder="10" oninput="updateExchangePreview()">
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <span>
+                        <span class="helper-note">ยอดเงินโอนตามการคำนวณ</span><br>
+                        <strong id="transferPreview">0.00 บาท</strong>
+                    </span>
+                    <span class="helper-note">เงินสด − ค่าบริการ</span>
+                </div>
+                <div>
+                    <label for="exchangeDate">วันที่ทำรายการ</label>
+                    <input id="exchangeDate" class="field" type="date">
+                </div>
+                <button class="btn-primary-full" onclick="addExchangeRecord()">บันทึกข้อมูลรายการ</button>
+                <p class="helper-note">ส่วนนี้เป็นเพียงเครื่องคำนวณและสมุดบันทึก ไม่ได้โอนเงินจริงหรือเชื่อมบัญชีธนาคาร ควรให้ผู้ปกครองช่วยตรวจสอบก่อนทำธุรกรรมทางการเงินจริง</p>
+            </div>
+        </section>
+        <section class="card">
+            <div class="card-top">
+                <span class="card-label">ประวัติรายการ</span>
+            </div>
+            <ul class="record-list" id="exchangeRecordList">
+                <li class="empty-state">ยังไม่มีรายการแลกเปลี่ยน</li>
+            </ul>
+        </section>
+    </main>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-dock">
+    <div class="dock-inner">
+        <button class="dock-btn active" onclick="switchView('home', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            <span>บันทึกออม</span>
+        </button>
+        <button class="dock-btn" onclick="switchView('friends', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg>
+            <span>นัดหมาย</span>
+        </button>
+        <button class="dock-btn" onclick="switchView('exchange', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 7h13l-3-3M17 17H4l3 3M20 7l-3 3M4 17l3-3"/></svg>
+            <span>บันทึกแลกเงิน</span>
+        </button>
+        <button class="dock-btn" onclick="switchView('plan', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/></svg>
+            <span>ชุดอุปกรณ์</span>
+        </button>
+        <button class="dock-btn" onclick="switchView('history', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>ประวัติออม</span>
+        </button>
+    </div>
+</nav>
+
+<!-- Toast -->
+<div id="toast" class="toast">บันทึกเรียบร้อย</div>
+
+<!-- Manual Install Modal -->
+<div id="installModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-dialog">
+        <h3>ติดตั้งแอปลงหน้าจอหลัก</h3>
+        <p>หากปุ่มติดตั้งยังไม่เปิดหน้าต่างติดตั้ง ให้ใช้เมนูของเบราว์เซอร์ตามขั้นตอนนี้:</p>
+        <p><b>1.</b> เปิดเมนู <b>จุด 3 จุด</b> ของ Chrome หรือเมนู <b>ขีด 3 ขีด</b> ของ Samsung Internet</p>
+        <p><b>2.</b> เลือก <b>"ติดตั้งแอป"</b> (Install app) หรือ <b>"เพิ่มไปยังหน้าจอหลัก"</b> (Add to Home screen)</p>
+        <p><b>3.</b> กดยืนยัน แล้วเปิดแอปจากไอคอน iPad Air Savings บนหน้าจอหลัก</p>
+        <button class="modal-btn" onclick="closeModal()">เข้าใจแล้ว</button>
+    </div>
+</div>
+
+<script>
+    // Supabase connection: replace only these two placeholders with your own Project URL and Publishable key.
+    // Never put a Supabase Secret/service_role key in this public HTML file.
+    const SUPABASE_URL = 'https://fvuxnxmjhwjtcyrkaxjg.supabase.co/rest/v1/';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rj9giQqUpGr1qxQZ7w-7tA_T94erGlh';
+    const supabaseConfigured = window.supabase && SUPABASE_URL.startsWith('https://') &&
+      SUPABASE_URL.endsWith('.supabase.co') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+    const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+    let cloudSyncEnabled = false;
+    let currentUserId = null;
+
+    function setAuthMessage(message, isError = true) {
+      const el = document.getElementById('authMessage');
+      if (el) { el.textContent = message; el.style.color = isError ? '#b42318' : '#248a3d'; }
+    }
+
+    async function signOutApp() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
+      else location.reload();
+    }
+
+    async function uploadLocalDataIfCloudEmpty() {
+      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+        supabaseClient.from('savings_settings').select('user_id').limit(1),
+        supabaseClient.from('savings_transactions').select('id').limit(1),
+        supabaseClient.from('friend_reminders').select('id').limit(1),
+        supabaseClient.from('exchange_records').select('id').limit(1)
+      ]);
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+
+      if (!settingsRes.data.length) {
+        const { error } = await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
+        if (error) throw error;
+      }
+      if (!txRes.data.length && appData.transactions.length) await pushSavingsTransactions();
+      if (!remindersRes.data.length && friendReminders.length) await pushFriendReminders();
+      if (!exchangeRes.data.length && exchangeRecords.length) await pushExchangeRecords();
+    }
+
+    async function loadCloudData() {
+      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+        supabaseClient.from('savings_settings').select('*').eq('user_id', currentUserId).maybeSingle(),
+        supabaseClient.from('savings_transactions').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false}),
+        supabaseClient.from('friend_reminders').select('*').eq('user_id', currentUserId).order('due_at', {ascending:true}),
+        supabaseClient.from('exchange_records').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false})
+      ]);
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+      if (settingsRes.data) appData.target = Number(settingsRes.data.target);
+      if (txRes.data.length) appData.transactions = txRes.data.map(x => ({
+        id: x.legacy_id ?? Date.parse(x.created_at), amount:Number(x.amount), note:x.note, type:x.type,
+        isSchoolDay:!!x.is_school_day, date:x.date_label || new Date(x.created_at).toLocaleString('th-TH'),
+        dayKey:x.day_key || new Date(x.created_at).toISOString().slice(0,10)
+      }));
+      if (remindersRes.data.length) friendReminders = remindersRes.data.map(x => ({
+        id:x.id, name:x.friend_name, amount:Number(x.amount), direction:x.direction,
+        dueAt:x.due_at, note:x.note || '', completed:!!x.completed, createdAt:x.created_at
+      }));
+      if (exchangeRes.data.length) exchangeRecords = exchangeRes.data.map(x => ({
+        id:x.id, person:x.person, cash:Number(x.cash), fee:Number(x.fee), transfer:Number(x.transfer),
+        date:x.exchange_date, createdAt:x.created_at
+      }));
+      localStorage.setItem('ipadGoalDataV2', JSON.stringify(appData));
+      localStorage.setItem(FRIEND_REMINDER_KEY, JSON.stringify(friendReminders));
+      localStorage.setItem(EXCHANGE_RECORD_KEY, JSON.stringify(exchangeRecords));
+      render(); renderFriendFinance();
+    }
+
+    async function pushSavingsTransactions() {
+      const rows = appData.transactions.map(t => ({
+        user_id:currentUserId, legacy_id:Number(t.id), amount:Number(t.amount), note:String(t.note||''),
+        type:String(t.type||'custom'), is_school_day:!!t.isSchoolDay, date_label:String(t.date||''),
+        day_key:t.dayKey || null
+      }));
+      if (rows.length) { const {error} = await supabaseClient.from('savings_transactions').upsert(rows,{onConflict:'user_id,legacy_id'}); if(error) throw error; }
+    }
+    async function pushFriendReminders() {
+      const rows = friendReminders.map(x => ({id:x.id,user_id:currentUserId,friend_name:x.name,amount:Number(x.amount),direction:x.direction,due_at:x.dueAt,note:x.note||'',completed:!!x.completed}));
+      if(rows.length){const {error}=await supabaseClient.from('friend_reminders').upsert(rows);if(error)throw error;}
+    }
+    async function pushExchangeRecords() {
+      const rows = exchangeRecords.map(x => ({id:x.id,user_id:currentUserId,person:x.person||'',cash:Number(x.cash),fee:Number(x.fee),transfer:Number(x.transfer),exchange_date:x.date}));
+      if(rows.length){const {error}=await supabaseClient.from('exchange_records').upsert(rows);if(error)throw error;}
+    }
+    async function syncAllToCloud() {
+      if (!cloudSyncEnabled || !currentUserId) return;
+      try {
+        const {error:settingsError}=await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
+        if(settingsError) throw settingsError;
+        await pushSavingsTransactions(); await pushFriendReminders(); await pushExchangeRecords();
+      } catch (e) { console.error('Cloud sync failed:',e); showToast('ซิงก์ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ต'); }
+    }
+
+    async function initializeCloudApp() {
+      const appShell = document.getElementById('appShell');
+      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ใส่ Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
+      setAuthMessage('กำลังตรวจสอบบัญชี...', false);
+      const {data:{session},error} = await supabaseClient.auth.getSession();
+      if (error) { setAuthMessage('ตรวจสอบบัญชีไม่สำเร็จ: '+error.message); return; }
+      if (!session) { setAuthMessage('กรุณาเข้าสู่ระบบด้วยบัญชีที่สร้างไว้ใน Supabase', false); return; }
+      currentUserId = session.user.id;
+      document.getElementById('authScreen').style.display='none';
+      appShell.style.display='block';
+      document.getElementById('cloudUser').textContent='ออนไลน์: '+session.user.email;
+      try {
+        await uploadLocalDataIfCloudEmpty();
+        await loadCloudData();
+        cloudSyncEnabled = true;
+        setAuthMessage('',false);
+        showToast('เชื่อมต่อฐานข้อมูลแล้ว');
+      } catch(e) {
+        cloudSyncEnabled = false;
+        appShell.style.display='none';
+        document.getElementById('authScreen').style.display='block';
+        setAuthMessage('เชื่อมต่อฐานข้อมูลไม่สำเร็จ: '+e.message+' กรุณาตรวจ SQL/RLS และการตั้งค่า');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ตั้งค่า Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
+      const email=document.getElementById('loginEmail').value.trim();
+      const password=document.getElementById('loginPassword').value;
+      const button=document.getElementById('loginButton'); button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ...';
+      const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+      button.disabled=false; button.textContent='เข้าสู่ระบบ';
+      if(error){setAuthMessage('เข้าสู่ระบบไม่สำเร็จ: '+error.message);return;}
+      await initializeCloudApp();
+    });
+
+    // PWA setup: manifest, icons and service worker are real files at the GitHub Pages site root.
+    (function initPWA() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const strip = document.getElementById('installStrip');
+        if (isStandalone && strip) strip.classList.add('hidden');
+
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA service worker ready'))
+                    .catch(err => console.warn('Service worker registration failed:', err));
+            });
+        }
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const strip = document.getElementById('installStrip');
+        if (strip) strip.classList.remove('hidden');
+        const btn = document.getElementById('installBtn');
+        if (btn) btn.innerText = 'ติดตั้งแอป';
+    });
+
+    window.addEventListener('appinstalled', () => {
+        const strip = document.getElementById('installStrip');
+        if (strip) strip.classList.add('hidden');
+        deferredPrompt = null;
+        showToast('ติดตั้ง iPad Air Savings แล้ว');
+    });
+
+    function handleInstall() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((res) => {
+                if (res.outcome === 'accepted') {
+                    document.getElementById('installStrip').classList.add('hidden');
+                    showToast('กำลังติดตั้งแอป');
+                }
+                deferredPrompt = null;
+            }).catch(() => { deferredPrompt = null; openInstallHelp(); });
+        } else {
+            openInstallHelp();
+        }
+    }
+
+    function openInstallHelp() {
+        document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('installModal').classList.remove('open');
+    }
+
+    const PLAN_START = new Date('2026-12-14T00:00:00');
+    const TOTAL_DAYS = 400;
+
+    let appData = JSON.parse(localStorage.getItem('ipadGoalDataV2')) || {
+        target: 34000,
+        transactions: []
+    };
+
+    const milestones = [
+        { name: 'เคสกันงอและฟิล์มกันรอย', price: 800, desc: 'อุปกรณ์ปกป้องตัวเครื่อง' },
+        { name: 'Apple Pencil Pro', price: 4800, desc: 'ปากกาสำหรับจดและตัดต่อ (รวมเคสและฟิล์ม)' },
+        { name: 'iPad Air รุ่นใหม่ (128GB)', price: 28800, desc: 'ตัวเครื่องความจุเริ่มต้นพร้อมอุปกรณ์' },
+        { name: 'iPad Air รุ่นใหม่ (256GB ครบชุด)', price: 34000, desc: 'เป้าหมายสูงสุด ใช้งานยาวถึงมหาวิทยาลัย' }
+    ];
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.innerText = msg;
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 2000);
+    }
+
+    function switchView(name, btn) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('view-' + name).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function saveData() {
+        localStorage.setItem('ipadGoalDataV2', JSON.stringify(appData));
+        render();
+        syncAllToCloud();
+    }
+
+    function addTransaction(amount, note, type, isSchoolDay = false) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) +
+                        ' • ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        const dayKey = now.toISOString().split('T')[0];
+
+        appData.transactions.unshift({
+            id: Date.now(),
+            amount: amount,
+            note: note,
+            type: type,
+            isSchoolDay: isSchoolDay,
+            date: dateStr,
+            dayKey: dayKey
+        });
+        saveData();
+        showToast(amount > 0 ? `บันทึก +${amount.toLocaleString()} บาท` : `หักออก ${Math.abs(amount).toLocaleString()} บาท`);
+    }
+
+    function quickBonus(amt, note) {
+        addTransaction(amt, note, 'bonus', false);
+    }
+
+    function addCustom() {
+        const amt = parseFloat(document.getElementById('customAmount').value);
+        if (!amt || amt <= 0) {
+            alert('กรุณาระบุจำนวนเงินให้ถูกต้อง');
+            return;
+        }
+        const typeVal = document.getElementById('customType').value;
+        const noteVal = document.getElementById('customNote').value.trim() || (typeVal === 'bonus' ? 'เงินรางวัล / รายได้เสริม' : 'เงินออมเพิ่มเติม');
+        addTransaction(amt, noteVal, typeVal, false);
+        document.getElementById('customAmount').value = '';
+        document.getElementById('customNote').value = '';
+    }
+
+    function withdrawMoney() {
+        const amt = parseFloat(prompt('ระบุจำนวนเงินที่หักออก (บาท):'));
+        if (!amt || amt <= 0) return;
+        const reason = prompt('เหตุผลที่ต้องใช้เงิน:') || 'ถอนใช้ฉุกเฉิน';
+        addTransaction(-amt, reason, 'withdraw', false);
+    }
+
+    function deleteItem(id) {
+        if (confirm('ลบรายการนี้ใช่หรือไม่?')) {
+            appData.transactions = appData.transactions.filter(t => t.id !== id);
+            if (cloudSyncEnabled) supabaseClient.from('savings_transactions').delete().eq('user_id', currentUserId).eq('legacy_id', Number(id));
+            saveData();
+            showToast('ลบรายการแล้ว');
+        }
+    }
+
+    function editTarget() {
+        const parsed = parseFloat(prompt('ตั้งเป้าหมายราคารวม (บาท):', appData.target));
+        if (parsed && parsed > 0) {
+            appData.target = parsed;
+            saveData();
+            showToast('อัปเดตเป้าหมายแล้ว');
+        }
+    }
+
+    function render() {
+        let total = 0, dailySum = 0, bonusSum = 0;
+        const positiveDays = new Set();
+        const schoolDaysSet = new Set();
+
+        appData.transactions.forEach(t => {
+            total += t.amount;
+            if (t.amount > 0) {
+                positiveDays.add(t.dayKey);
+                if (t.isSchoolDay || (t.amount >= 60 && t.type === 'daily')) {
+                    schoolDaysSet.add(t.dayKey);
+                }
+                if (t.type === 'bonus') bonusSum += t.amount;
+                else dailySum += t.amount;
+            }
+        });
+
+        if (total < 0) total = 0;
+        const remaining = Math.max(0, appData.target - total);
+        const percent = Math.min(100, (total / appData.target) * 100);
+        const daysDone = schoolDaysSet.size;
+        const daysLeft = Math.max(0, TOTAL_DAYS - daysDone);
+
+        document.getElementById('currentAmount').innerText = total.toLocaleString();
+        document.getElementById('targetAmount').innerText = appData.target.toLocaleString();
+        document.getElementById('remainingAmount').innerText = remaining.toLocaleString();
+        document.getElementById('progressBar').style.width = percent + '%';
+        document.getElementById('percentText').innerText = percent.toFixed(1) + '%';
+        document.getElementById('schoolDaysProgress').innerText = `เก็บแล้ว ${daysDone} / ${TOTAL_DAYS} วันเรียน`;
+        document.getElementById('countdownText').innerText = remaining === 0 ? 'ครบเป้าหมายแล้ว' : `${daysLeft} วันเรียน`;
+        document.getElementById('streakText').innerText = `ต่อเนื่อง ${positiveDays.size} วัน`;
+        document.getElementById('dailyTotal').innerText = dailySum.toLocaleString() + ' บาท';
+        document.getElementById('bonusTotal').innerText = bonusSum.toLocaleString() + ' บาท';
+
+        const monthsNeeded = Math.ceil(remaining / (65 * 17));
+        const estDate = new Date();
+        if (estDate < PLAN_START) estDate.setTime(PLAN_START.getTime());
+        estDate.setMonth(estDate.getMonth() + monthsNeeded);
+        document.getElementById('estDateText').innerText = remaining === 0 ? 'พร้อมซื้อ' : estDate.toLocaleDateString('th-TH', { month: 'short', year: 'numeric' });
+
+        document.getElementById('unlockList').innerHTML = milestones.map(m => {
+            const done = total >= m.price;
+            const diff = m.price - total;
+            return `
+                <div class="gear-card ${done ? 'completed' : ''}">
+                    <div class="gear-info">
+                        <div class="gear-name">${m.name}</div>
+                        <div class="gear-desc">${m.desc} • ${m.price.toLocaleString()} บาท</div>
+                    </div>
+                    <div class="gear-tag">${done ? 'ครบแล้ว' : 'ขาด ' + diff.toLocaleString()}</div>
+                </div>
+            `;
+        }).join('');
+
+        const listEl = document.getElementById('historyList');
+        if (appData.transactions.length === 0) {
+            listEl.innerHTML = '<li style="color: var(--text-tertiary); font-size: 0.84rem; text-align: center; padding: 28px 0;">ยังไม่มีรายการบันทึก</li>';
+            return;
+        }
+
+        listEl.innerHTML = appData.transactions.map(t => {
+            const isPos = t.amount >= 0;
+            return `
+                <li class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-name">${t.note}</div>
+                        <div class="tx-time">${t.date}</div>
+                    </div>
+                    <div class="tx-right">
+                        <span class="tx-val ${isPos ? 'plus' : 'minus'}">${isPos ? '+' : ''}${t.amount.toLocaleString()} บาท</span>
+                        <button class="btn-del" onclick="deleteItem(${t.id})">✕</button>
+                    </div>
+                </li>
+            `;
+        }).join('');
+    }
+
+    function exportData() {
+        const str = JSON.stringify(appData);
+        navigator.clipboard.writeText(str).then(() => {
+            showToast('คัดลอกรหัสข้อมูลแล้ว');
+        }).catch(() => {
+            prompt('คัดลอกข้อความด้านล่างนี้เก็บไว้:', str);
+        });
+    }
+
+    function importData() {
+        const str = prompt('วางรหัสข้อมูลสำรองที่เคยคัดลอกไว้:');
+        if (!str) return;
+        try {
+            const parsed = JSON.parse(str);
+            if (parsed.target && Array.isArray(parsed.transactions)) {
+                appData = parsed;
+                saveData();
+                showToast('กู้คืนข้อมูลสำเร็จ');
+            } else {
+                alert('รูปแบบข้อมูลไม่ถูกต้อง');
+            }
+        } catch (e) {
+            alert('ไม่สามารถอ่านข้อมูลได้');
+        }
+    }
+
+
+    // Supplementary friend-finance records are stored separately from iPad savings.
+    // This keeps the original ipadGoalDataV2 savings balance unchanged.
+    const FRIEND_REMINDER_KEY = 'ipadFriendRemindersV1';
+    const EXCHANGE_RECORD_KEY = 'ipadExchangeRecordsV1';
+
+    let friendReminders = JSON.parse(localStorage.getItem(FRIEND_REMINDER_KEY) || '[]');
+    let exchangeRecords = JSON.parse(localStorage.getItem(EXCHANGE_RECORD_KEY) || '[]');
+
+    function safeText(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+    }
+
+    function saveFriendReminders() {
+        localStorage.setItem(FRIEND_REMINDER_KEY, JSON.stringify(friendReminders));
+        renderFriendFinance();
+        syncAllToCloud();
+    }
+
+    function saveExchangeRecords() {
+        localStorage.setItem(EXCHANGE_RECORD_KEY, JSON.stringify(exchangeRecords));
+        renderFriendFinance();
+        syncAllToCloud();
+    }
+
+    function formatThaiDateTime(value) {
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return 'ไม่ระบุวันเวลา';
+        return d.toLocaleString('th-TH', {
+            dateStyle: 'medium', timeStyle: 'short'
+        });
+    }
+
+    function addFriendReminder() {
+        const name = document.getElementById('friendName').value.trim();
+        const amount = Number(document.getElementById('friendAmount').value);
+        const direction = document.getElementById('friendDirection').value;
+        const dueAt = document.getElementById('friendDue').value;
+        const note = document.getElementById('friendNote').value.trim();
+
+        if (!name || !Number.isFinite(amount) || amount <= 0 || !dueAt) {
+            alert('กรุณากรอกชื่อ จำนวนเงิน และวันเวลานัดหมายให้ครบ');
+            return;
+        }
+        const dueDate = new Date(dueAt);
+        if (Number.isNaN(dueDate.getTime())) {
+            alert('วันเวลานัดหมายไม่ถูกต้อง');
+            return;
+        }
+
+        friendReminders.unshift({
+            id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+            name, amount, direction, dueAt: dueDate.toISOString(), note,
+            completed: false, createdAt: new Date().toISOString()
+        });
+        saveFriendReminders();
+
+        document.getElementById('friendName').value = '';
+        document.getElementById('friendAmount').value = '';
+        document.getElementById('friendDue').value = '';
+        document.getElementById('friendNote').value = '';
+        showToast('บันทึกนัดหมายแล้ว');
+    }
+
+    function toggleFriendReminder(id) {
+        const item = friendReminders.find(x => x.id === id);
+        if (!item) return;
+        item.completed = !item.completed;
+        item.completedAt = item.completed ? new Date().toISOString() : null;
+        saveFriendReminders();
+    }
+
+    function deleteFriendReminder(id) {
+        if (!confirm('ต้องการลบนัดหมายนี้ใช่หรือไม่?')) return;
+        friendReminders = friendReminders.filter(x => x.id !== id);
+        if (cloudSyncEnabled) supabaseClient.from('friend_reminders').delete().eq('user_id', currentUserId).eq('id', id);
+        saveFriendReminders();
+    }
+
+    function updateExchangePreview() {
+        const cash = Number(document.getElementById('cashReceived').value || 0);
+        const fee = Number(document.getElementById('serviceFee').value || 0);
+        const result = cash - fee;
+        document.getElementById('transferPreview').innerText =
+            (Number.isFinite(result) ? result : 0).toLocaleString('th-TH', {
+                minimumFractionDigits: 2, maximumFractionDigits: 2
+            }) + ' บาท';
+    }
+
+    function addExchangeRecord() {
+        const person = document.getElementById('exchangePerson').value.trim();
+        const cash = Number(document.getElementById('cashReceived').value);
+        const fee = Number(document.getElementById('serviceFee').value || 0);
+        const date = document.getElementById('exchangeDate').value;
+
+        if (!person || !Number.isFinite(cash) || cash <= 0 || !date ||
+            !Number.isFinite(fee) || fee < 0 || fee > cash) {
+            alert('กรุณาตรวจสอบชื่อ จำนวนเงิน ค่าบริการ และวันที่ให้ถูกต้อง');
+            return;
+        }
+
+        exchangeRecords.unshift({
+            id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+            person, cash, fee, transfer: cash - fee, date,
+            createdAt: new Date().toISOString()
+        });
+        saveExchangeRecords();
+
+        document.getElementById('exchangePerson').value = '';
+        document.getElementById('cashReceived').value = '';
+        document.getElementById('serviceFee').value = '';
+        updateExchangePreview();
+        showToast('บันทึกข้อมูลรายการแล้ว');
+    }
+
+    function deleteExchangeRecord(id) {
+        if (!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
+        exchangeRecords = exchangeRecords.filter(x => x.id !== id);
+        if (cloudSyncEnabled) supabaseClient.from('exchange_records').delete().eq('user_id', currentUserId).eq('id', id);
+        saveExchangeRecords();
+    }
+
+
+    let calendarMonthCursor = new Date();
+    let selectedCalendarDate = '';
+
+    function dateKeyLocal(date) {
+        return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+    }
+
+    function changeCalendarMonth(offset) {
+        calendarMonthCursor = new Date(calendarMonthCursor.getFullYear(), calendarMonthCursor.getMonth() + offset, 1);
+        renderCalendar();
+    }
+
+    function selectCalendarDay(key) {
+        selectedCalendarDate = key;
+        const dueInput = document.getElementById('friendDue');
+        if (dueInput) dueInput.value = key + 'T09:00';
+        renderCalendar();
+    }
+
+    function renderCalendar() {
+        const label = document.getElementById('calendarMonthLabel');
+        const grid = document.getElementById('friendCalendarGrid');
+        if (!label || !grid) return;
+
+        const year = calendarMonthCursor.getFullYear();
+        const month = calendarMonthCursor.getMonth();
+        label.innerText = calendarMonthCursor.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+
+        const first = new Date(year, month, 1);
+        const startOffset = first.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayKey = dateKeyLocal(new Date());
+        const eventDays = new Set(friendReminders.map(x => dateKeyLocal(new Date(x.dueAt))));
+        const cells = [];
+
+        for (let i = 0; i < startOffset; i++) {
+            const prevDay = new Date(year, month, 0 - (startOffset - i - 1));
+            cells.push(`<span class="calendar-day muted">${prevDay.getDate()}</span>`);
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+            const key = dateKeyLocal(new Date(year, month, day));
+            const classes = ['calendar-day'];
+            if (key === todayKey) classes.push('today');
+            if (key === selectedCalendarDate) classes.push('selected');
+            if (eventDays.has(key)) classes.push('has-event');
+            cells.push(`<button class="${classes.join(' ')}" onclick="selectCalendarDay('${key}')">${day}</button>`);
+        }
+        while (cells.length % 7 !== 0) {
+            const nextDay = cells.length - (startOffset + daysInMonth) + 1;
+            cells.push(`<span class="calendar-day muted">${nextDay}</span>`);
+        }
+        grid.innerHTML = cells.join('');
+    }
+
+    function renderFriendFinance() {
+        renderCalendar();
+        const pending = friendReminders.filter(x => !x.completed);
+        const pendingTotal = pending.reduce((sum, x) => sum + Number(x.amount || 0), 0);
+        const countEl = document.getElementById('pendingReminderCount');
+        const amountEl = document.getElementById('pendingReminderAmount');
+        if (countEl) countEl.innerText = pending.length + ' รายการ';
+        if (amountEl) amountEl.innerText = pendingTotal.toLocaleString('th-TH') + ' บาท';
+
+        const reminderList = document.getElementById('friendReminderList');
+        if (reminderList) {
+            const sorted = [...friendReminders].sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+            reminderList.innerHTML = sorted.length ? sorted.map(item => {
+                const directionText = item.direction === 'collect' ? 'เพื่อนคืนเงินให้เรา' : 'เราคืนเงินให้เพื่อน';
+                const due = new Date(item.dueAt);
+                const overdue = !item.completed && due.getTime() < Date.now();
+                return `<li class="record-item">
+                    <div class="record-main">
+                        <div class="record-title">${safeText(item.name)} · ${safeText(directionText)}</div>
+                        <div class="record-meta">${formatThaiDateTime(item.dueAt)}${item.note ? ' · ' + safeText(item.note) : ''}</div>
+                        <span class="status-pill ${item.completed ? 'done' : ''}">${item.completed ? 'เสร็จแล้ว' : overdue ? 'เลยกำหนด' : 'รอติดตาม'}</span>
+                        <div class="record-actions">
+                            <button class="mini-action" onclick="toggleFriendReminder('${safeText(item.id)}')">${item.completed ? 'ยกเลิกสถานะเสร็จ' : 'ทำเครื่องหมายว่าเสร็จ'}</button>
+                            <button class="mini-action danger" onclick="deleteFriendReminder('${safeText(item.id)}')">ลบ</button>
+                        </div>
+                    </div>
+                    <div class="record-amount">${Number(item.amount).toLocaleString('th-TH')} ฿</div>
+                </li>`;
+            }).join('') : '<li class="empty-state">ยังไม่มีรายการนัดหมาย</li>';
+        }
+
+        const exchangeList = document.getElementById('exchangeRecordList');
+        if (exchangeList) {
+            exchangeList.innerHTML = exchangeRecords.length ? exchangeRecords.map(item => `
+                <li class="record-item">
+                    <div class="record-main">
+                        <div class="record-title">${safeText(item.person)}</div>
+                        <div class="record-meta">${safeText(item.date)} · เงินสด ${Number(item.cash).toLocaleString('th-TH')} บาท · ค่าบริการ ${Number(item.fee).toLocaleString('th-TH')} บาท</div>
+                        <div class="record-meta">ยอดคำนวณเงินโอน ${Number(item.transfer).toLocaleString('th-TH')} บาท</div>
+                        <div class="record-actions">
+                            <button class="mini-action danger" onclick="deleteExchangeRecord('${safeText(item.id)}')">ลบรายการ</button>
+                        </div>
+                    </div>
+                </li>
+            `).join('') : '<li class="empty-state">ยังไม่มีรายการแลกเปลี่ยน</li>';
+        }
+    }
+
+    const exchangeDateInput = document.getElementById('exchangeDate');
+    if (exchangeDateInput) {
+        const localToday = new Date();
+        exchangeDateInput.value = [
+            localToday.getFullYear(),
+            String(localToday.getMonth() + 1).padStart(2, '0'),
+            String(localToday.getDate()).padStart(2, '0')
+        ].join('-');
+    }
+
+    render();
+    renderFriendFinance();
+    initializeCloudApp();
+</script>
+</body>
+</html>
