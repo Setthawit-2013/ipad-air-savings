@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="iPad Goal">
+    <meta name="apple-mobile-web-app-title" content="iPad Air Savings">
     <title>iPad Air Savings</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -812,6 +812,130 @@
       #authMessage{font-size:.85rem;margin-top:12px;color:#b42318;white-space:pre-wrap}.cloud-user{font-size:.72rem;color:#6e6e73;margin-top:4px}
       .logout-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;color:#555;cursor:pointer}
     </style>
+
+<style id="desktop-ui-refresh">
+  :root {
+    --desktop-bg: #f3f6fc;
+    --desktop-line: #e4eaf4;
+  }
+  @media (min-width: 900px) {
+    html, body { min-height: 100%; background: var(--desktop-bg); }
+    body {
+      padding: 30px 38px 42px 286px;
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(86,145,255,.12), transparent 34%),
+        linear-gradient(145deg, #f5f8ff 0%, #f6f7fc 55%, #f1f7fb 100%);
+    }
+    .app-shell {
+      width: min(100%, 1320px);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      margin: 0 0 26px;
+      padding: 6px 2px 18px;
+      border-bottom: 1px solid var(--desktop-line);
+    }
+    .brand-title { font-size: 1.75rem; }
+    .brand-sub { font-size: .9rem; }
+    .streak-badge { padding: 9px 15px; font-size: .84rem; }
+    .install-strip {
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 14px 18px;
+      border-radius: 17px;
+    }
+    .install-strip-text { font-size: .9rem; }
+    .card {
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 0;
+      box-shadow: 0 10px 30px rgba(35,58,105,.055);
+    }
+    .view.active {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    #view-home > .card:first-child {
+      grid-column: 1 / -1;
+      padding: 30px;
+    }
+    #view-home > .card:first-child .hero-number { font-size: 3.4rem; }
+    #view-home .action-grid { gap: 12px; }
+    #view-home .quick-btn { min-height: 84px; padding: 17px; }
+    #view-plan, #view-history, #view-friends, #view-exchange {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bottom-dock {
+      top: 22px;
+      bottom: 22px;
+      left: 22px;
+      right: auto;
+      width: 232px;
+      border: 1px solid rgba(222,231,245,.95);
+      border-radius: 24px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 18px 48px rgba(38,57,96,.10);
+      overflow: hidden;
+    }
+    .dock-inner {
+      height: 100%;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 24px 15px;
+    }
+    .dock-inner::before {
+      content: "iPad Air Savings";
+      display: block;
+      padding: 8px 12px 22px;
+      color: #276fe5;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+    }
+    .dock-btn {
+      min-height: 52px;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 0 15px;
+      border-radius: 14px;
+      font-size: .88rem;
+      text-align: left;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .dock-btn:hover { background: #f1f5ff; transform: translateX(2px); }
+    .dock-btn.active {
+      color: #246fe5;
+      background: linear-gradient(110deg, #eaf2ff, #f1efff);
+      box-shadow: inset 0 0 0 1px #dce7ff;
+    }
+    .dock-btn svg { width: 21px; height: 21px; flex: 0 0 21px; }
+    .auth-screen {
+      max-width: 480px;
+      margin: 12vh auto 24px;
+      padding: 34px;
+      border-radius: 26px;
+      box-shadow: 0 22px 60px rgba(35,58,105,.12);
+    }
+    .auth-screen h1 { font-size: 1.8rem; }
+  }
+  @media (min-width: 900px) and (max-width: 1120px) {
+    body { padding-right: 24px; padding-left: 274px; }
+    .bottom-dock { width: 220px; left: 16px; }
+    .view.active { gap: 14px; }
+  }
+  @media (max-width: 899px) {
+    .view.active { display: block; }
+  }
+</style>
+
 </head>
 <body>
 
@@ -1146,8 +1270,8 @@
 <script>
     // Supabase connection: replace only these two placeholders with your own Project URL and Publishable key.
     // Never put a Supabase Secret/service_role key in this public HTML file.
-    const SUPABASE_URL = 'https://fvuxnxmjhwjtcyrkaxjg.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_rj9giQqUpGr1qxQZ7w-7tA_T94erGlh';
+    const SUPABASE_URL = 'PASTE_YOUR_PROJECT_URL_HERE';
+    const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
     const supabaseConfigured = window.supabase && SUPABASE_URL.startsWith('https://') &&
       SUPABASE_URL.endsWith('.supabase.co') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
     const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
