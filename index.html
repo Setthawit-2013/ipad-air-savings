@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#2878F0">
+    <meta name="theme-color" content="#3157D5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="iPad Air Savings">
+    <meta name="apple-mobile-web-app-title" content="iPad Savings">
     <title>iPad Air Savings</title>
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="apple-touch-icon" href="./icons/icon-192.png">
-    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest?v=20261214b">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png?v=20261214b">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png?v=20261214b">
     <style>
         :root {
             --bg: #fbfbfd;
@@ -802,6 +802,68 @@
             .dock-btn { padding-left: 0; padding-right: 0; }
         }
 
+
+        /* 2026 visual refresh: vivid but readable color system */
+        :root{--accent:#3157d5;--accent-hover:#2547bd;--accent-soft:#edf1ff;--success:#119b78;--success-soft:#e6f8f1;--purple:#7956d8;--purple-soft:#f1edff;--orange:#e78a32;--orange-soft:#fff3e6;--teal:#119eaa;--teal-soft:#e6f8fa;--pink:#d95791;--pink-soft:#fff0f7}
+        body{background:radial-gradient(ellipse at 0% 0%,rgba(49,87,213,.16),transparent 34%),radial-gradient(ellipse at 100% 15%,rgba(121,86,216,.12),transparent 30%),linear-gradient(180deg,#f6f8ff,#f8fbff 45%,#f7fbfa)}
+        .top-bar{padding:14px 4px 18px}
+        .brand-title{background:linear-gradient(100deg,#3157d5,#7956d8 55%,#119eaa);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.48rem}
+        .streak-badge{background:linear-gradient(120deg,#fff4d9,#ffe8bb);border-color:#f3dba7;color:#8c5d12}
+        .install-strip{background:linear-gradient(110deg,#e8f0ff,#f1eaff 58%,#e5f8f4);border-color:#dce5ff}
+        .btn-install-pill,.btn-primary-full{background:linear-gradient(110deg,#3157d5,#7956d8);box-shadow:0 6px 16px rgba(49,87,213,.18)}
+        .card{border-color:#e5eafb;box-shadow:0 8px 22px rgba(47,69,130,.055)}
+        #view-home .card:nth-of-type(1){background:linear-gradient(145deg,#fff 50%,#edf3ff);border-color:#dce6ff}
+        #view-home .card:nth-of-type(1) .hero-number{color:#3157d5}
+        #view-home .card:nth-of-type(1) .bar-fill{background:linear-gradient(90deg,#3157d5,#22b7c4,#19a77e)}
+        #view-home .stat-boxes .stat-box:nth-child(1){background:linear-gradient(135deg,#eaf1ff,#f4f7ff)}
+        #view-home .stat-boxes .stat-box:nth-child(2){background:linear-gradient(135deg,#e5f8f1,#f3fcf8)}
+        .quick-btn:nth-child(1){background:linear-gradient(145deg,#edf3ff,#f8faff);border-color:#dbe6ff}
+        .quick-btn:nth-child(2){background:linear-gradient(145deg,#e8faf7,#f8fffd);border-color:#d5f0e9}
+        .quick-btn.featured{background:linear-gradient(110deg,#3157d5,#7956d8);border-color:transparent}
+        .preset-btn{background:linear-gradient(145deg,#fff5e8,#fff);border-color:#f4dfc4;color:#9b641c}
+        #view-friends .card{background:linear-gradient(145deg,#fff,#effaff);border-color:#d8edf7}
+        #view-exchange .card{background:linear-gradient(145deg,#fff,#fff7ed);border-color:#f5e3cd}
+        #view-plan .card{background:linear-gradient(145deg,#fff,#f4f0ff);border-color:#e6ddff}
+        #view-history .card{background:linear-gradient(145deg,#fff,#effaf6);border-color:#d9f0e7}
+        .dock-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 4px calc(10px + env(safe-area-inset-bottom))}
+        .dock-btn{font-size:.61rem;border-radius:12px;padding:6px 0;gap:3px}
+        .dock-btn:nth-child(1) svg{color:#3157d5}.dock-btn:nth-child(2) svg{color:#119eaa}.dock-btn:nth-child(3) svg{color:#e78a32}.dock-btn:nth-child(4) svg{color:#7956d8}.dock-btn:nth-child(5) svg{color:#119b78}.dock-btn:nth-child(6) svg{color:#d95791}
+        .dock-btn.active{background:#edf1ff;color:#3157d5}
+        .expense-hero{background:linear-gradient(125deg,#3157d5,#7956d8 65%,#159eaa);color:#fff;border:0;overflow:hidden;position:relative}
+        .expense-hero:after{content:'฿';position:absolute;right:18px;top:-16px;font-size:7rem;font-weight:900;color:rgba(255,255,255,.10)}
+        .expense-hero .card-label,.expense-hero .helper-note{color:rgba(255,255,255,.82)}
+        .expense-total{font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin:7px 0 2px;font-variant-numeric:tabular-nums}
+        .week-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 14px}
+        .week-switch button{border:1px solid #dce4fb;background:#f1f4ff;color:#3157d5;border-radius:10px;width:38px;height:36px;font-size:1.2rem}
+        .week-label{text-align:center;font-size:.82rem;font-weight:700;color:#3e4c75}
+        .expense-form{display:grid;gap:10px}
+        .expense-form label{display:block;font-size:.76rem;color:var(--text-secondary);font-weight:700;margin-bottom:5px}
+        .expense-form .field{margin:0}
+        .expense-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+        .expense-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+        .expense-stat{border-radius:13px;padding:12px;background:linear-gradient(135deg,#f0f3ff,#f9faff)}
+        .expense-stat:nth-child(2){background:linear-gradient(135deg,#e9faf5,#f8fffc)}
+        .expense-stat small{display:block;color:#68718a;font-size:.7rem}
+        .expense-stat strong{display:block;font-size:1rem;margin-top:3px;color:#34416a}
+        .category-bars{display:grid;gap:11px}
+        .category-line{display:grid;grid-template-columns:78px 1fr 76px;align-items:center;gap:8px;font-size:.72rem}
+        .category-track{height:9px;background:#edf0f8;border-radius:99px;overflow:hidden}
+        .category-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3157d5,#24b6bd)}
+        .category-value{text-align:right;font-weight:700;color:#485477;font-variant-numeric:tabular-nums}
+        .expense-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f6}
+        .expense-row:last-child{border-bottom:0}
+        .expense-row-main{min-width:0;flex:1}
+        .expense-row-title{font-size:.86rem;font-weight:700;overflow-wrap:anywhere}
+        .expense-row-meta{font-size:.71rem;color:#788099;margin-top:3px}
+        .expense-row-amount{font-size:.88rem;font-weight:800;color:#d95775;white-space:nowrap}
+        .expense-delete{border:0;background:#fff0f3;color:#d34c68;border-radius:8px;padding:6px 9px;font-size:.7rem;margin-left:7px}
+        .ai-card{background:linear-gradient(145deg,#f2efff,#f4f8ff);border-color:#e4ddff}
+        .ai-button{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#7956d8,#3157d5);color:#fff;font-weight:800;font-size:.9rem;box-shadow:0 6px 16px rgba(93,78,190,.18)}
+        .ai-result{white-space:pre-wrap;line-height:1.65;font-size:.82rem;color:#34405f;background:#fff;border:1px solid #e7e8f6;border-radius:13px;padding:13px;margin-top:12px;display:none}
+        .ai-result.show{display:block}
+        .expense-hint{font-size:.72rem;color:#788099;line-height:1.5;margin-top:8px}
+        @media(max-width:360px){.dock-btn{font-size:.54rem}.dock-btn svg{width:17px;height:17px}.category-line{grid-template-columns:64px 1fr 62px;gap:6px}}
+
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -812,130 +874,6 @@
       #authMessage{font-size:.85rem;margin-top:12px;color:#b42318;white-space:pre-wrap}.cloud-user{font-size:.72rem;color:#6e6e73;margin-top:4px}
       .logout-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;color:#555;cursor:pointer}
     </style>
-
-<style id="desktop-ui-refresh">
-  :root {
-    --desktop-bg: #f3f6fc;
-    --desktop-line: #e4eaf4;
-  }
-  @media (min-width: 900px) {
-    html, body { min-height: 100%; background: var(--desktop-bg); }
-    body {
-      padding: 30px 38px 42px 286px;
-      background:
-        radial-gradient(ellipse at 75% 0%, rgba(86,145,255,.12), transparent 34%),
-        linear-gradient(145deg, #f5f8ff 0%, #f6f7fc 55%, #f1f7fb 100%);
-    }
-    .app-shell {
-      width: min(100%, 1320px);
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-    .top-bar {
-      margin: 0 0 26px;
-      padding: 6px 2px 18px;
-      border-bottom: 1px solid var(--desktop-line);
-    }
-    .brand-title { font-size: 1.75rem; }
-    .brand-sub { font-size: .9rem; }
-    .streak-badge { padding: 9px 15px; font-size: .84rem; }
-    .install-strip {
-      max-width: 100%;
-      margin-bottom: 22px;
-      padding: 14px 18px;
-      border-radius: 17px;
-    }
-    .install-strip-text { font-size: .9rem; }
-    .card {
-      border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 0;
-      box-shadow: 0 10px 30px rgba(35,58,105,.055);
-    }
-    .view.active {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-    #view-home > .card:first-child {
-      grid-column: 1 / -1;
-      padding: 30px;
-    }
-    #view-home > .card:first-child .hero-number { font-size: 3.4rem; }
-    #view-home .action-grid { gap: 12px; }
-    #view-home .quick-btn { min-height: 84px; padding: 17px; }
-    #view-plan, #view-history, #view-friends, #view-exchange {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .bottom-dock {
-      top: 22px;
-      bottom: 22px;
-      left: 22px;
-      right: auto;
-      width: 232px;
-      border: 1px solid rgba(222,231,245,.95);
-      border-radius: 24px;
-      background: rgba(255,255,255,.88);
-      box-shadow: 0 18px 48px rgba(38,57,96,.10);
-      overflow: hidden;
-    }
-    .dock-inner {
-      height: 100%;
-      max-width: none;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      gap: 8px;
-      padding: 24px 15px;
-    }
-    .dock-inner::before {
-      content: "iPad Air Savings";
-      display: block;
-      padding: 8px 12px 22px;
-      color: #276fe5;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -.025em;
-    }
-    .dock-btn {
-      min-height: 52px;
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 14px;
-      padding: 0 15px;
-      border-radius: 14px;
-      font-size: .88rem;
-      text-align: left;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
-    }
-    .dock-btn:hover { background: #f1f5ff; transform: translateX(2px); }
-    .dock-btn.active {
-      color: #246fe5;
-      background: linear-gradient(110deg, #eaf2ff, #f1efff);
-      box-shadow: inset 0 0 0 1px #dce7ff;
-    }
-    .dock-btn svg { width: 21px; height: 21px; flex: 0 0 21px; }
-    .auth-screen {
-      max-width: 480px;
-      margin: 12vh auto 24px;
-      padding: 34px;
-      border-radius: 26px;
-      box-shadow: 0 22px 60px rgba(35,58,105,.12);
-    }
-    .auth-screen h1 { font-size: 1.8rem; }
-  }
-  @media (min-width: 900px) and (max-width: 1120px) {
-    body { padding-right: 24px; padding-left: 274px; }
-    .bottom-dock { width: 220px; left: 16px; }
-    .view.active { gap: 14px; }
-  }
-  @media (max-width: 899px) {
-    .view.active { display: block; }
-  }
-</style>
-
 </head>
 <body>
 
@@ -1049,6 +987,55 @@
                 <input type="text" id="customNote" class="field" placeholder="ระบุที่มา เช่น ชนะประกวดงานสโมสร">
                 <button class="btn-primary-full" onclick="addCustom()">บันทึกรายการ</button>
             </div>
+        </section>
+    </main>
+
+
+    <!-- TAB: EXPENSES -->
+    <main id="view-expenses" class="view">
+        <section class="card expense-hero">
+            <div class="card-label">รายจ่ายสัปดาห์นี้</div>
+            <div class="expense-total" id="expenseWeekTotal">0.00 บาท</div>
+            <div class="helper-note" id="expenseWeekCount">0 รายการในสัปดาห์นี้</div>
+            <div class="expense-stat-grid">
+                <div class="expense-stat"><small>เฉลี่ยต่อวัน</small><strong id="expenseDailyAverage">0 บาท</strong></div>
+                <div class="expense-stat"><small>รายการสูงสุด</small><strong id="expenseTopCategory">ยังไม่มี</strong></div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="card-top"><span class="card-label">สรุปรายสัปดาห์</span></div>
+            <div class="week-switch">
+                <button onclick="changeExpenseWeek(-1)" aria-label="สัปดาห์ก่อน">‹</button>
+                <div class="week-label" id="expenseWeekLabel">สัปดาห์นี้</div>
+                <button onclick="changeExpenseWeek(1)" aria-label="สัปดาห์ถัดไป">›</button>
+            </div>
+            <div class="category-bars" id="expenseCategoryBars"><div class="empty-state">ยังไม่มีรายจ่ายในสัปดาห์นี้</div></div>
+        </section>
+        <section class="card">
+            <div class="card-top"><span class="card-label">เพิ่มรายจ่าย</span><span class="status-pill">บันทึกออนไลน์</span></div>
+            <div class="expense-form">
+                <div><label for="expenseName">รายการ</label><input id="expenseName" class="field" maxlength="80" placeholder="เช่น ข้าวกลางวัน"></div>
+                <div class="expense-grid">
+                    <div><label for="expenseAmount">จำนวนเงิน (บาท)</label><input id="expenseAmount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="35"></div>
+                    <div><label for="expenseCategory">หมวดหมู่</label><select id="expenseCategory" class="field"><option>อาหาร</option><option>เครื่องดื่ม</option><option>เดินทาง</option><option>การเรียน</option><option>ของใช้</option><option>ความบันเทิง</option><option>อื่น ๆ</option></select></div>
+                </div>
+                <div class="expense-grid">
+                    <div><label for="expenseDate">วันที่</label><input id="expenseDate" class="field" type="date"></div>
+                    <div><label for="expenseNote">หมายเหตุ</label><input id="expenseNote" class="field" maxlength="100" placeholder="ไม่บังคับ"></div>
+                </div>
+                <button class="btn-primary-full" onclick="addExpense()">＋ บันทึกรายจ่าย</button>
+            </div>
+        </section>
+        <section class="card">
+            <div class="card-top"><span class="card-label">รายการในสัปดาห์ที่เลือก</span></div>
+            <ul class="record-list" id="expenseList"><li class="empty-state">ยังไม่มีรายการ</li></ul>
+        </section>
+        <section class="card ai-card">
+            <div class="card-top"><span class="card-label">✨ วิเคราะห์รายจ่ายด้วย Gemini AI</span></div>
+            <p class="helper-note">ให้ AI ช่วยสรุปพฤติกรรมการใช้จ่ายและเสนอแนวทางจัดการเงินอย่างเหมาะสม</p>
+            <button class="ai-button" id="analyzeExpensesBtn" onclick="analyzeExpenses()">วิเคราะห์รายจ่ายสัปดาห์นี้</button>
+            <div class="ai-result" id="expenseAiResult"></div>
+            <p class="expense-hint">ส่งเฉพาะชื่อรายการ จำนวนเงิน หมวดหมู่ และวันที่ไปวิเคราะห์ ไม่ส่งหมายเหตุส่วนตัว</p>
         </section>
     </main>
 
@@ -1174,7 +1161,7 @@
             <ul class="record-list" id="friendReminderList">
                 <li class="empty-state">ยังไม่มีรายการนัดหมาย</li>
             </ul>
-            <p class="helper-note">รุ่นนี้บันทึกนัดหมายไว้ในเบราว์เซอร์เครื่องนี้ก่อน ยังไม่ส่ง Push Notification เมื่อปิดแอป</p>
+            <p class="helper-note">รายการนัดหมายจะแสดงภายในแอปเท่านั้น ไม่มีระบบแจ้งเตือน</p>
         </section>
     </main>
 
@@ -1232,6 +1219,10 @@
         <button class="dock-btn active" onclick="switchView('home', this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
             <span>บันทึกออม</span>
+        </button>
+        <button class="dock-btn" onclick="switchView('expenses', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h3M8 16h2M15 12l1.5 1.5L19 10"/></svg>
+            <span>รายจ่าย</span>
         </button>
         <button class="dock-btn" onclick="switchView('friends', this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg>
@@ -1291,13 +1282,14 @@
     }
 
     async function uploadLocalDataIfCloudEmpty() {
-      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+      const [settingsRes, txRes, remindersRes, exchangeRes, expenseRes] = await Promise.all([
         supabaseClient.from('savings_settings').select('user_id').limit(1),
         supabaseClient.from('savings_transactions').select('id').limit(1),
         supabaseClient.from('friend_reminders').select('id').limit(1),
-        supabaseClient.from('exchange_records').select('id').limit(1)
+        supabaseClient.from('exchange_records').select('id').limit(1),
+        supabaseClient.from('expense_records').select('id').limit(1)
       ]);
-      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes, expenseRes]) if (r.error) throw r.error;
 
       if (!settingsRes.data.length) {
         const { error } = await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
@@ -1306,34 +1298,38 @@
       if (!txRes.data.length && appData.transactions.length) await pushSavingsTransactions();
       if (!remindersRes.data.length && friendReminders.length) await pushFriendReminders();
       if (!exchangeRes.data.length && exchangeRecords.length) await pushExchangeRecords();
+      if (!expenseRes.data.length && expenseRecords.length) await pushExpenseRecords();
     }
 
     async function loadCloudData() {
-      const [settingsRes, txRes, remindersRes, exchangeRes] = await Promise.all([
+      const [settingsRes, txRes, remindersRes, exchangeRes, expenseRes] = await Promise.all([
         supabaseClient.from('savings_settings').select('*').eq('user_id', currentUserId).maybeSingle(),
         supabaseClient.from('savings_transactions').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false}),
         supabaseClient.from('friend_reminders').select('*').eq('user_id', currentUserId).order('due_at', {ascending:true}),
-        supabaseClient.from('exchange_records').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false})
+        supabaseClient.from('exchange_records').select('*').eq('user_id', currentUserId).order('created_at', {ascending:false}),
+        supabaseClient.from('expense_records').select('*').eq('user_id', currentUserId).order('expense_date', {ascending:false})
       ]);
-      for (const r of [settingsRes, txRes, remindersRes, exchangeRes]) if (r.error) throw r.error;
+      for (const r of [settingsRes, txRes, remindersRes, exchangeRes, expenseRes]) if (r.error) throw r.error;
       if (settingsRes.data) appData.target = Number(settingsRes.data.target);
-      if (txRes.data.length) appData.transactions = txRes.data.map(x => ({
+      appData.transactions = txRes.data.map(x => ({
         id: x.legacy_id ?? Date.parse(x.created_at), amount:Number(x.amount), note:x.note, type:x.type,
         isSchoolDay:!!x.is_school_day, date:x.date_label || new Date(x.created_at).toLocaleString('th-TH'),
         dayKey:x.day_key || new Date(x.created_at).toISOString().slice(0,10)
       }));
-      if (remindersRes.data.length) friendReminders = remindersRes.data.map(x => ({
+      friendReminders = remindersRes.data.map(x => ({
         id:x.id, name:x.friend_name, amount:Number(x.amount), direction:x.direction,
         dueAt:x.due_at, note:x.note || '', completed:!!x.completed, createdAt:x.created_at
       }));
-      if (exchangeRes.data.length) exchangeRecords = exchangeRes.data.map(x => ({
+      exchangeRecords = exchangeRes.data.map(x => ({
         id:x.id, person:x.person, cash:Number(x.cash), fee:Number(x.fee), transfer:Number(x.transfer),
         date:x.exchange_date, createdAt:x.created_at
       }));
+      expenseRecords = expenseRes.data.map(x => ({id:x.id,name:x.expense_name,amount:Number(x.amount),category:x.category,date:x.expense_date,note:x.note||'',createdAt:x.created_at}));
       localStorage.setItem('ipadGoalDataV2', JSON.stringify(appData));
       localStorage.setItem(FRIEND_REMINDER_KEY, JSON.stringify(friendReminders));
       localStorage.setItem(EXCHANGE_RECORD_KEY, JSON.stringify(exchangeRecords));
-      render(); renderFriendFinance();
+      localStorage.setItem(EXPENSE_RECORD_KEY, JSON.stringify(expenseRecords));
+      render(); renderFriendFinance(); renderExpenses();
     }
 
     async function pushSavingsTransactions() {
@@ -1352,12 +1348,17 @@
       const rows = exchangeRecords.map(x => ({id:x.id,user_id:currentUserId,person:x.person||'',cash:Number(x.cash),fee:Number(x.fee),transfer:Number(x.transfer),exchange_date:x.date}));
       if(rows.length){const {error}=await supabaseClient.from('exchange_records').upsert(rows);if(error)throw error;}
     }
+    async function pushExpenseRecords() {
+      const rows = expenseRecords.map(x => ({id:x.id,user_id:currentUserId,expense_name:x.name,amount:Number(x.amount),category:x.category,expense_date:x.date,note:x.note||''}));
+      if (rows.length) { const {error}=await supabaseClient.from('expense_records').upsert(rows); if(error) throw error; }
+    }
+
     async function syncAllToCloud() {
       if (!cloudSyncEnabled || !currentUserId) return;
       try {
         const {error:settingsError}=await supabaseClient.from('savings_settings').upsert({user_id:currentUserId,target:Number(appData.target)||34000});
         if(settingsError) throw settingsError;
-        await pushSavingsTransactions(); await pushFriendReminders(); await pushExchangeRecords();
+        await pushSavingsTransactions(); await pushFriendReminders(); await pushExchangeRecords(); await pushExpenseRecords();
       } catch (e) { console.error('Cloud sync failed:',e); showToast('ซิงก์ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ต'); }
     }
 
@@ -1531,13 +1532,15 @@
         addTransaction(-amt, reason, 'withdraw', false);
     }
 
-    function deleteItem(id) {
-        if (confirm('ลบรายการนี้ใช่หรือไม่?')) {
-            appData.transactions = appData.transactions.filter(t => t.id !== id);
-            if (cloudSyncEnabled) supabaseClient.from('savings_transactions').delete().eq('user_id', currentUserId).eq('legacy_id', Number(id));
-            saveData();
-            showToast('ลบรายการแล้ว');
+    async function deleteItem(id) {
+        if (!confirm('ลบรายการนี้ใช่หรือไม่?')) return;
+        if (cloudSyncEnabled) {
+            const {error}=await supabaseClient.from('savings_transactions').delete().eq('user_id',currentUserId).eq('legacy_id',Number(id));
+            if(error){alert('ลบจากฐานข้อมูลไม่สำเร็จ: '+error.message);return;}
         }
+        appData.transactions = appData.transactions.filter(t => t.id !== id);
+        saveData();
+        showToast('ลบรายการแล้ว');
     }
 
     function editTarget() {
@@ -1657,7 +1660,10 @@
     // This keeps the original ipadGoalDataV2 savings balance unchanged.
     const FRIEND_REMINDER_KEY = 'ipadFriendRemindersV1';
     const EXCHANGE_RECORD_KEY = 'ipadExchangeRecordsV1';
+    const EXPENSE_RECORD_KEY = 'ipadExpenseRecordsV1';
 
+    let expenseRecords = JSON.parse(localStorage.getItem(EXPENSE_RECORD_KEY) || '[]');
+    let expenseWeekOffset = 0;
     let friendReminders = JSON.parse(localStorage.getItem(FRIEND_REMINDER_KEY) || '[]');
     let exchangeRecords = JSON.parse(localStorage.getItem(EXCHANGE_RECORD_KEY) || '[]');
 
@@ -1726,11 +1732,15 @@
         saveFriendReminders();
     }
 
-    function deleteFriendReminder(id) {
+    async function deleteFriendReminder(id) {
         if (!confirm('ต้องการลบนัดหมายนี้ใช่หรือไม่?')) return;
+        if (cloudSyncEnabled) {
+            const {error}=await supabaseClient.from('friend_reminders').delete().eq('user_id',currentUserId).eq('id',id);
+            if(error){alert('ลบจากฐานข้อมูลไม่สำเร็จ: '+error.message);return;}
+        }
         friendReminders = friendReminders.filter(x => x.id !== id);
-        if (cloudSyncEnabled) supabaseClient.from('friend_reminders').delete().eq('user_id', currentUserId).eq('id', id);
         saveFriendReminders();
+        showToast('ลบนัดหมายถาวรแล้ว');
     }
 
     function updateExchangePreview() {
@@ -1769,13 +1779,89 @@
         showToast('บันทึกข้อมูลรายการแล้ว');
     }
 
-    function deleteExchangeRecord(id) {
+    async function deleteExchangeRecord(id) {
         if (!confirm('ต้องการลบรายการนี้ใช่หรือไม่?')) return;
+        if (cloudSyncEnabled) {
+            const {error}=await supabaseClient.from('exchange_records').delete().eq('user_id',currentUserId).eq('id',id);
+            if(error){alert('ลบจากฐานข้อมูลไม่สำเร็จ: '+error.message);return;}
+        }
         exchangeRecords = exchangeRecords.filter(x => x.id !== id);
-        if (cloudSyncEnabled) supabaseClient.from('exchange_records').delete().eq('user_id', currentUserId).eq('id', id);
         saveExchangeRecords();
+        showToast('ลบรายการถาวรแล้ว');
     }
 
+
+
+    // Expense tracker: separate storage so the original savings data remains untouched.
+    function localDateString(d=new Date()) {
+      return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    }
+    function getExpenseWeek(offset=expenseWeekOffset) {
+      const now=new Date(); const base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const mondayOffset=(base.getDay()+6)%7; base.setDate(base.getDate()-mondayOffset+offset*7);
+      const end=new Date(base); end.setDate(end.getDate()+6);
+      return {start:localDateString(base),end:localDateString(end)};
+    }
+    function changeExpenseWeek(delta) { expenseWeekOffset=Math.min(0,expenseWeekOffset+delta); renderExpenses(); }
+    function formatExpenseDate(value) {
+      const d=new Date(value+'T00:00:00');
+      return Number.isNaN(d.getTime())?value:d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+    }
+    function addExpense() {
+      const name=document.getElementById('expenseName').value.trim();
+      const amount=Number(document.getElementById('expenseAmount').value);
+      const category=document.getElementById('expenseCategory').value;
+      const date=document.getElementById('expenseDate').value || localDateString();
+      const note=document.getElementById('expenseNote').value.trim();
+      if(!name || !Number.isFinite(amount) || amount<=0){alert('กรุณากรอกชื่อรายการและจำนวนเงินให้ถูกต้อง');return;}
+      const record={id:crypto.randomUUID?crypto.randomUUID():('exp-'+Date.now()),name,amount,category,date,note,createdAt:new Date().toISOString()};
+      const saveLocal=()=>{expenseRecords.unshift(record);localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));renderExpenses();};
+      if(cloudSyncEnabled){
+        supabaseClient.from('expense_records').insert({id:record.id,user_id:currentUserId,expense_name:name,amount,category,expense_date:date,note}).select().single().then(({data,error})=>{
+          if(error){alert('บันทึกรายจ่ายไม่สำเร็จ: '+error.message);return;}
+          record.id=data.id;record.createdAt=data.created_at;saveLocal();showToast('บันทึกรายจ่ายแล้ว');
+        });
+      } else {saveLocal();showToast('บันทึกไว้ในเครื่องแล้ว');}
+      document.getElementById('expenseName').value='';document.getElementById('expenseAmount').value='';document.getElementById('expenseNote').value='';
+    }
+    async function deleteExpense(id) {
+      if(!confirm('ต้องการลบรายจ่ายนี้ใช่ไหม?'))return;
+      if(cloudSyncEnabled){const {error}=await supabaseClient.from('expense_records').delete().eq('user_id',currentUserId).eq('id',id);if(error){alert('ลบรายจ่ายไม่สำเร็จ: '+error.message);return;}}
+      expenseRecords=expenseRecords.filter(x=>x.id!==id);localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));renderExpenses();showToast('ลบรายจ่ายแล้ว');
+    }
+    function renderExpenses() {
+      const startEl=document.getElementById('expenseDate');if(startEl&&!startEl.value)startEl.value=localDateString();
+      const {start,end}=getExpenseWeek();
+      const rows=expenseRecords.filter(x=>x.date>=start&&x.date<=end).sort((a,b)=>b.date.localeCompare(a.date));
+      const total=rows.reduce((s,x)=>s+Number(x.amount||0),0);
+      const daysUsed=new Set(rows.map(x=>x.date)).size;
+      const byCategory={};rows.forEach(x=>byCategory[x.category]=(byCategory[x.category]||0)+Number(x.amount||0));
+      const top=Object.entries(byCategory).sort((a,b)=>b[1]-a[1])[0];
+      const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+      set('expenseWeekTotal',total.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+' บาท');
+      set('expenseWeekCount',rows.length+' รายการในสัปดาห์นี้');
+      set('expenseDailyAverage',(daysUsed?total/daysUsed:0).toLocaleString('th-TH',{maximumFractionDigits:2})+' บาท');
+      set('expenseTopCategory',top?top[0]:'ยังไม่มี');
+      set('expenseWeekLabel',formatExpenseDate(start)+' – '+formatExpenseDate(end));
+      const bars=document.getElementById('expenseCategoryBars');
+      if(bars){const entries=Object.entries(byCategory).sort((a,b)=>b[1]-a[1]);bars.innerHTML=entries.length?entries.map(([name,value])=>`<div class="category-line"><span>${safeText(name)}</span><div class="category-track"><div class="category-fill" style="width:${total?value/total*100:0}%"></div></div><span class="category-value">${value.toLocaleString('th-TH')} ฿</span></div>`).join(''):'<div class="empty-state">ยังไม่มีรายจ่ายในสัปดาห์นี้</div>';}
+      const list=document.getElementById('expenseList');
+      if(list)list.innerHTML=rows.length?rows.map(x=>`<li class="expense-row"><div class="expense-row-main"><div class="expense-row-title">${safeText(x.name)}</div><div class="expense-row-meta">${safeText(x.category)} · ${formatExpenseDate(x.date)}${x.note?' · '+safeText(x.note):''}</div></div><span class="expense-row-amount">−${Number(x.amount).toLocaleString('th-TH')} ฿</span><button class="expense-delete" onclick="deleteExpense('${safeText(x.id)}')">ลบ</button></li>`).join(''):'<li class="empty-state">ยังไม่มีรายจ่ายในสัปดาห์นี้</li>';
+      const ai=document.getElementById('expenseAiResult');if(ai&&!rows.length){ai.classList.remove('show');ai.textContent='';}
+    }
+    async function analyzeExpenses() {
+      if(!supabaseClient||!currentUserId){alert('กรุณาเข้าสู่ระบบก่อน');return;}
+      const {start,end}=getExpenseWeek();
+      const btn=document.getElementById('analyzeExpensesBtn');const output=document.getElementById('expenseAiResult');
+      btn.disabled=true;btn.textContent='กำลังวิเคราะห์...';output.classList.add('show');output.textContent='กำลังส่งข้อมูลรายจ่ายประจำสัปดาห์ให้ Gemini วิเคราะห์';
+      try{
+        const {data,error}=await supabaseClient.functions.invoke('analyze-expenses',{body:{start_date:start,end_date:end}});
+        if(error)throw error;
+        if(!data||!data.success)throw new Error(data?.error||'ไม่ได้รับผลวิเคราะห์');
+        output.textContent=data.analysis||'Gemini ไม่ได้ส่งข้อความวิเคราะห์กลับมา';
+      }catch(e){output.textContent='วิเคราะห์ไม่สำเร็จ: '+(e.message||'เกิดข้อผิดพลาด')+'\nตรวจสอบว่า Edge Function ชื่อ analyze-expenses ถูก Deploy แล้ว และตั้งค่า Verify JWT / GEMINI_API_KEY ถูกต้อง';}
+      finally{btn.disabled=false;btn.textContent='วิเคราะห์รายจ่ายสัปดาห์นี้';}
+    }
 
     let calendarMonthCursor = new Date();
     let selectedCalendarDate = '';
@@ -1891,6 +1977,7 @@
 
     render();
     renderFriendFinance();
+    renderExpenses();
     initializeCloudApp();
 </script>
 </body>
