@@ -865,7 +865,7 @@
     #view-home > .card:first-child .hero-number { font-size: 3.4rem; }
     #view-home .action-grid { gap: 12px; }
     #view-home .quick-btn { min-height: 84px; padding: 17px; }
-    #view-plan, #view-history, #view-friends, #view-exchange, #view-notifications {
+    #view-plan, #view-history, #view-friends, #view-exchange {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .bottom-dock {
@@ -933,53 +933,6 @@
   }
   @media (max-width: 899px) {
     .view.active { display: block; }
-  }
-</style>
-
-
-<style id="notification-center-styles">
-  .notification-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .notification-count{font-size:.78rem;color:#6e6e73;background:#f1f5fb;padding:6px 10px;border-radius:999px}
-  .notification-list{display:grid;gap:10px}
-  .notification-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #e8edf5;border-radius:16px;background:#fff}
-  .notification-item.unread{background:#f4f8ff;border-color:#cfe0ff}
-  .notification-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#2878f0;margin-top:7px}
-  .notification-item:not(.unread) .notification-dot{background:#cbd5e1}
-  .notification-content{min-width:0;flex:1}
-  .notification-title{font-weight:750;font-size:.94rem;margin-bottom:4px}
-  .notification-body{font-size:.86rem;color:#536174;line-height:1.5;overflow-wrap:anywhere}
-  .notification-time{font-size:.72rem;color:#8994a5;margin-top:7px}
-  .notification-read{border:0;background:transparent;color:#2878f0;font-size:.76rem;font-weight:700;cursor:pointer;padding:5px 0 5px 8px;white-space:nowrap}
-  .notification-empty{padding:28px 16px;text-align:center;color:#8994a5;background:#f8faff;border:1px dashed #dbe4f1;border-radius:16px}
-  .notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:#e5484d;color:white;font-size:.65rem;font-weight:800}
-  @media(min-width:900px){#view-notifications{grid-template-columns:1fr!important}#view-notifications>.card{grid-column:1/-1}}
-</style>
-
-
-<style id="final-responsive-polish">
-  /* Final responsive refinements: retain the existing app structure and data logic. */
-  .preset-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-  .preset-btn { min-width:0; }
-  button, input, select, textarea { font:inherit; }
-  button { touch-action: manipulation; }
-  @media (min-width: 900px) {
-    body { padding-top:34px; }
-    .app-shell { max-width:1440px; }
-    .view.active { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
-    .card { min-width:0; }
-    .top-bar { align-items:center; }
-    .bottom-dock { z-index:20; }
-  }
-  @media (min-width: 1400px) {
-    body { padding-left:300px; padding-right:48px; }
-    .view.active { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-  }
-  @media (max-width: 520px) {
-    .preset-row { gap:7px; }
-    .preset-btn { padding-left:5px; padding-right:5px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
   }
 </style>
 
@@ -1271,23 +1224,6 @@
             </ul>
         </section>
     </main>
-
-    <!-- NOTIFICATIONS -->
-    <main id="view-notifications" class="view">
-        <section class="card">
-            <div class="notification-toolbar">
-                <div>
-                    <div class="card-label">ศูนย์แจ้งเตือน</div>
-                    <div class="helper-note" style="margin-top:4px">ประวัติการแจ้งเตือนจากบัญชีของคุณ</div>
-                </div>
-                <button class="text-action" onclick="markAllNotificationsRead()">อ่านทั้งหมด</button>
-            </div>
-            <div class="notification-count" id="notificationSummary">ยังไม่มีรายการแจ้งเตือน</div>
-            <div class="notification-list" id="notificationList" style="margin-top:14px">
-                <div class="notification-empty">กำลังโหลดการแจ้งเตือน...</div>
-            </div>
-        </section>
-    </main>
 </div>
 
 <!-- Bottom Navigation -->
@@ -1308,10 +1244,6 @@
         <button class="dock-btn" onclick="switchView('plan', this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h5"/></svg>
             <span>ชุดอุปกรณ์</span>
-        </button>
-        <button class="dock-btn" onclick="switchView('notifications', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-            <span>แจ้งเตือน <span id="notificationBadge" class="notification-badge" style="display:none">0</span></span>
         </button>
         <button class="dock-btn" onclick="switchView('history', this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1338,14 +1270,13 @@
 <script>
     // Supabase connection: replace only these two placeholders with your own Project URL and Publishable key.
     // Never put a Supabase Secret/service_role key in this public HTML file.
-    const SUPABASE_URL = 'https://fvuxnxmjhwjtcyrkaxjg.supabase.co';
+    const SUPABASE_URL = 'PASTE_YOUR_PROJECT_URL_HERE';
     const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
     const supabaseConfigured = window.supabase && SUPABASE_URL.startsWith('https://') &&
       SUPABASE_URL.endsWith('.supabase.co') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
     const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
     let cloudSyncEnabled = false;
     let currentUserId = null;
-    let notificationCache = [];
 
     function setAuthMessage(message, isError = true) {
       const el = document.getElementById('authMessage');
@@ -1445,7 +1376,6 @@
         await uploadLocalDataIfCloudEmpty();
         await loadCloudData();
         cloudSyncEnabled = true;
-        await loadNotifications();
         setAuthMessage('',false);
         showToast('เชื่อมต่อฐานข้อมูลแล้ว');
       } catch(e) {
@@ -1538,80 +1468,6 @@
         { name: 'iPad Air รุ่นใหม่ (256GB ครบชุด)', price: 34000, desc: 'เป้าหมายสูงสุด ใช้งานยาวถึงมหาวิทยาลัย' }
     ];
 
-    async function createNotification(title, body, type = 'general') {
-        if (!cloudSyncEnabled || !currentUserId) return;
-        try {
-            const { error } = await supabaseClient.from('notifications').insert({
-                user_id: currentUserId, title: String(title), body: String(body), type
-            });
-            if (error) throw error;
-            await loadNotifications();
-        } catch (error) {
-            console.error('Create notification failed:', error);
-        }
-    }
-
-    async function loadNotifications() {
-        if (!cloudSyncEnabled || !currentUserId) return;
-        const { data, error } = await supabaseClient.from('notifications')
-            .select('id,title,body,type,created_at,read_at')
-            .eq('user_id', currentUserId)
-            .order('created_at', { ascending: false })
-            .limit(100);
-        if (error) throw error;
-        notificationCache = data || [];
-        renderNotifications();
-    }
-
-    function renderNotifications() {
-        const list = document.getElementById('notificationList');
-        const summary = document.getElementById('notificationSummary');
-        const badge = document.getElementById('notificationBadge');
-        if (!list) return;
-        const unread = notificationCache.filter(item => !item.read_at).length;
-        if (summary) summary.textContent = unread ? `ยังไม่ได้อ่าน ${unread} รายการ · ทั้งหมด ${notificationCache.length} รายการ` : `อ่านแล้วทั้งหมด · ${notificationCache.length} รายการ`;
-        if (badge) {
-            badge.textContent = unread > 99 ? '99+' : String(unread);
-            badge.style.display = unread ? 'inline-flex' : 'none';
-        }
-        if (!notificationCache.length) {
-            list.innerHTML = '<div class="notification-empty">ยังไม่มีการแจ้งเตือน<br>เมื่อมีการบันทึกเงินหรือนัดหมาย รายการจะแสดงที่นี่</div>';
-            return;
-        }
-        list.innerHTML = notificationCache.map(item => `
-          <article class="notification-item ${item.read_at ? '' : 'unread'}">
-            <span class="notification-dot"></span>
-            <div class="notification-content">
-              <div class="notification-title">${safeText(item.title)}</div>
-              <div class="notification-body">${safeText(item.body)}</div>
-              <div class="notification-time">${safeText(formatThaiDateTime(item.created_at))}</div>
-            </div>
-            ${item.read_at ? '' : `<button class="notification-read" onclick="markNotificationRead('${safeText(item.id)}')">อ่านแล้ว</button>`}
-          </article>`).join('');
-    }
-
-    async function markNotificationRead(id) {
-        if (!cloudSyncEnabled || !currentUserId) return;
-        const now = new Date().toISOString();
-        const { error } = await supabaseClient.from('notifications').update({ read_at: now })
-            .eq('user_id', currentUserId).eq('id', id);
-        if (error) { showToast('อัปเดตสถานะไม่สำเร็จ'); console.error(error); return; }
-        const item = notificationCache.find(x => String(x.id) === String(id));
-        if (item) item.read_at = now;
-        renderNotifications();
-    }
-
-    async function markAllNotificationsRead() {
-        if (!cloudSyncEnabled || !currentUserId) return;
-        const now = new Date().toISOString();
-        const { error } = await supabaseClient.from('notifications').update({ read_at: now })
-            .eq('user_id', currentUserId).is('read_at', null);
-        if (error) { showToast('อัปเดตสถานะไม่สำเร็จ'); console.error(error); return; }
-        notificationCache.forEach(item => { if (!item.read_at) item.read_at = now; });
-        renderNotifications();
-        showToast('อ่านการแจ้งเตือนทั้งหมดแล้ว');
-    }
-
     function showToast(msg) {
         const el = document.getElementById('toast');
         el.innerText = msg;
@@ -1624,11 +1480,6 @@
         document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('view-' + name).classList.add('active');
         btn.classList.add('active');
-        if (name === 'notifications') loadNotifications().catch(error => {
-            console.error('Load notifications failed:', error);
-            const list = document.getElementById('notificationList');
-            if (list) list.innerHTML = '<div class="notification-empty">โหลดการแจ้งเตือนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</div>';
-        });
     }
 
     function saveData() {
@@ -1653,9 +1504,6 @@
             dayKey: dayKey
         });
         saveData();
-        const noticeTitle = amount > 0 ? 'บันทึกเงินเข้าแล้ว' : 'บันทึกการหักเงินแล้ว';
-        const noticeBody = `${amount > 0 ? '+' : '−'}${Math.abs(amount).toLocaleString('th-TH')} บาท · ${note}`;
-        createNotification(noticeTitle, noticeBody, 'transaction');
         showToast(amount > 0 ? `บันทึก +${amount.toLocaleString()} บาท` : `หักออก ${Math.abs(amount).toLocaleString()} บาท`);
     }
 
@@ -1697,7 +1545,6 @@
         if (parsed && parsed > 0) {
             appData.target = parsed;
             saveData();
-            createNotification('อัปเดตเป้าหมายออมเงิน', `ตั้งเป้าหมายใหม่ ${parsed.toLocaleString('th-TH')} บาท`, 'goal');
             showToast('อัปเดตเป้าหมายแล้ว');
         }
     }
@@ -1863,7 +1710,6 @@
             completed: false, createdAt: new Date().toISOString()
         });
         saveFriendReminders();
-        createNotification('เพิ่มนัดหมายแล้ว', `นัดหมายกับ ${name} · ${amount.toLocaleString('th-TH')} บาท · ${formatThaiDateTime(dueDate)}`, 'reminder');
 
         document.getElementById('friendName').value = '';
         document.getElementById('friendAmount').value = '';
@@ -1878,7 +1724,6 @@
         item.completed = !item.completed;
         item.completedAt = item.completed ? new Date().toISOString() : null;
         saveFriendReminders();
-        createNotification(item.completed ? 'ทำเครื่องหมายนัดหมายว่าเสร็จแล้ว' : 'เปิดนัดหมายอีกครั้ง', `${item.name} · ${Number(item.amount).toLocaleString('th-TH')} บาท`, 'reminder');
     }
 
     function deleteFriendReminder(id) {
