@@ -867,37 +867,18 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-      .auth-screen{max-width:420px;margin:9vh auto 24px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-      .auth-screen h1{font-size:1.45rem;margin-bottom:8px}.auth-screen p{color:#6e6e73;font-size:.9rem;line-height:1.5;margin-bottom:16px}
-      .auth-screen label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}.auth-screen input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:1rem}
-      .auth-screen button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#0071e3;color:white;font-weight:700;font-size:1rem;cursor:pointer}
-      #authMessage{font-size:.85rem;margin-top:12px;color:#b42318;white-space:pre-wrap}.cloud-user{font-size:.72rem;color:#6e6e73;margin-top:4px}
-      .logout-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;color:#555;cursor:pointer}
     </style>
 </head>
 <body>
 
-<section id="authScreen" class="auth-screen">
-  <h1>iPad Air Savings</h1>
-  <p>เข้าสู่ระบบเพื่อเปิดข้อมูลออมเงินส่วนตัวของคุณ ข้อมูลจะซิงก์กับฐานข้อมูลออนไลน์เมื่อเชื่อมต่อสำเร็จ</p>
-  <form id="loginForm">
-    <label for="loginEmail">อีเมล</label>
-    <input id="loginEmail" type="email" autocomplete="username" required placeholder="อีเมลที่ใช้สร้างบัญชี">
-    <label for="loginPassword">รหัสผ่าน</label>
-    <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน">
-    <button type="submit" id="loginButton">เข้าสู่ระบบ</button>
-  </form>
-  <div id="authMessage">กำลังตรวจสอบการตั้งค่าระบบ...</div>
-</section>
-
-<div class="app-shell" id="appShell" style="display:none">
+<div class="app-shell" id="appShell">
     <!-- Top Header -->
     <header class="top-bar">
         <div>
             <div class="brand-title">iPad Air Savings</div>
-            <div class="brand-sub">เริ่มแผน 14 ธ.ค. 2026 • เป้าหมาย 400 วันเรียน</div><div class="cloud-user" id="cloudUser"></div>
+            <div class="brand-sub">เริ่มแผน 14 ธ.ค. 2026 • เป้าหมาย 400 วันเรียน</div>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="streak-badge" id="streakText">ต่อเนื่อง 0 วัน</div><button class="logout-btn" onclick="signOutApp()">ออกจากระบบ</button></div>
+        <div class="streak-badge" id="streakText">ต่อเนื่อง 0 วัน</div>
     </header>
 
     <!-- Install Strip: GitHub Pages uses HTTPS -->
@@ -949,17 +930,21 @@
                 <span class="card-label">บันทึกประจำวัน (งบ 100 บาท)</span>
             </div>
             <div class="action-grid">
-                <button class="quick-btn" onclick="addTransaction(60, 'เงินเก็บประจำวัน', 'daily', true)">
-                    <span class="quick-btn-val">+60 บาท</span>
-                    <span class="quick-btn-sub">หักเก็บตอนเช้า</span>
+                <button class="quick-btn" onclick="addTransaction(100, 'รับเงินประจำวัน 100 บาท', 'daily', true)">
+                    <span class="quick-btn-val">+100 บาท</span>
+                    <span class="quick-btn-sub">รับเงินตอนเช้า</span>
                 </button>
-                <button class="quick-btn" onclick="addTransaction(15, 'เงินสำรองเหลือ', 'daily', false)">
-                    <span class="quick-btn-val">+15 บาท</span>
-                    <span class="quick-btn-sub">เหลือจากค่าขนม</span>
+                <button class="quick-btn" onclick="addTransaction(250, 'รับเงินประจำวัน 250 บาท', 'daily', true)">
+                    <span class="quick-btn-val">+250 บาท</span>
+                    <span class="quick-btn-sub">รับเงินตอนเช้า</span>
                 </button>
-                <button class="quick-btn featured" onclick="addTransaction(75, 'เก็บครบชุดประจำวัน (60+15)', 'daily', true)">
-                    <span class="quick-btn-val">+75 บาท — เก็บครบทั้งวัน</span>
-                    <span class="quick-btn-sub">รวมเงินเก็บหลัก 60 บาท และเงินสำรอง 15 บาท</span>
+                <button class="quick-btn" onclick="addTransaction(350, 'รับเงินประจำวัน 350 บาท', 'daily', true)">
+                    <span class="quick-btn-val">+350 บาท</span>
+                    <span class="quick-btn-sub">รับเงินตอนเช้า</span>
+                </button>
+                <button class="quick-btn featured" onclick="addTransaction(500, 'รับเงินประจำวัน 500 บาท', 'daily', true)">
+                    <span class="quick-btn-val">+500 บาท</span>
+                    <span class="quick-btn-sub">รับเงินตอนเช้า</span>
                 </button>
             </div>
         </section>
@@ -1269,18 +1254,6 @@
     let cloudSyncEnabled = false;
     let currentUserId = null;
 
-    function setAuthMessage(message, isError = true) {
-      const el = document.getElementById('authMessage');
-      if (el) { el.textContent = message; el.style.color = isError ? '#b42318' : '#248a3d'; }
-    }
-
-    async function signOutApp() {
-      if (!supabaseClient) return;
-      const { error } = await supabaseClient.auth.signOut();
-      if (error) alert('ออกจากระบบไม่สำเร็จ: ' + error.message);
-      else location.reload();
-    }
-
     async function uploadLocalDataIfCloudEmpty() {
       const [settingsRes, txRes, remindersRes, exchangeRes, expenseRes] = await Promise.all([
         supabaseClient.from('savings_settings').select('user_id').limit(1),
@@ -1361,43 +1334,6 @@
         await pushSavingsTransactions(); await pushFriendReminders(); await pushExchangeRecords(); await pushExpenseRecords();
       } catch (e) { console.error('Cloud sync failed:',e); showToast('ซิงก์ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ต'); }
     }
-
-    async function initializeCloudApp() {
-      const appShell = document.getElementById('appShell');
-      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ใส่ Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
-      setAuthMessage('กำลังตรวจสอบบัญชี...', false);
-      const {data:{session},error} = await supabaseClient.auth.getSession();
-      if (error) { setAuthMessage('ตรวจสอบบัญชีไม่สำเร็จ: '+error.message); return; }
-      if (!session) { setAuthMessage('กรุณาเข้าสู่ระบบด้วยบัญชีที่สร้างไว้ใน Supabase', false); return; }
-      currentUserId = session.user.id;
-      document.getElementById('authScreen').style.display='none';
-      appShell.style.display='block';
-      document.getElementById('cloudUser').textContent='ออนไลน์: '+session.user.email;
-      try {
-        await uploadLocalDataIfCloudEmpty();
-        await loadCloudData();
-        cloudSyncEnabled = true;
-        setAuthMessage('',false);
-        showToast('เชื่อมต่อฐานข้อมูลแล้ว');
-      } catch(e) {
-        cloudSyncEnabled = false;
-        appShell.style.display='none';
-        document.getElementById('authScreen').style.display='block';
-        setAuthMessage('เชื่อมต่อฐานข้อมูลไม่สำเร็จ: '+e.message+' กรุณาตรวจ SQL/RLS และการตั้งค่า');
-      }
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!supabaseConfigured) { setAuthMessage('ยังไม่ได้ตั้งค่า Project URL และ Publishable Key ในไฟล์เว็บไซต์'); return; }
-      const email=document.getElementById('loginEmail').value.trim();
-      const password=document.getElementById('loginPassword').value;
-      const button=document.getElementById('loginButton'); button.disabled=true; button.textContent='กำลังเข้าสู่ระบบ...';
-      const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-      button.disabled=false; button.textContent='เข้าสู่ระบบ';
-      if(error){setAuthMessage('เข้าสู่ระบบไม่สำเร็จ: '+error.message);return;}
-      await initializeCloudApp();
-    });
 
     // PWA setup: manifest, icons and service worker are real files at the GitHub Pages site root.
     (function initPWA() {
@@ -1815,19 +1751,29 @@
       const note=document.getElementById('expenseNote').value.trim();
       if(!name || !Number.isFinite(amount) || amount<=0){alert('กรุณากรอกชื่อรายการและจำนวนเงินให้ถูกต้อง');return;}
       const record={id:crypto.randomUUID?crypto.randomUUID():('exp-'+Date.now()),name,amount,category,date,note,createdAt:new Date().toISOString()};
-      const saveLocal=()=>{expenseRecords.unshift(record);localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));renderExpenses();};
-      if(cloudSyncEnabled){
-        supabaseClient.from('expense_records').insert({id:record.id,user_id:currentUserId,expense_name:name,amount,category,expense_date:date,note}).select().single().then(({data,error})=>{
-          if(error){alert('บันทึกรายจ่ายไม่สำเร็จ: '+error.message);return;}
-          record.id=data.id;record.createdAt=data.created_at;saveLocal();showToast('บันทึกรายจ่ายแล้ว');
-        });
-      } else {saveLocal();showToast('บันทึกไว้ในเครื่องแล้ว');}
+      const expenseTransactionId='expense-'+record.id;
+      const expenseDate=new Date(date+'T12:00:00');
+      const expenseDateLabel=expenseDate.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' • รายจ่าย';
+      // Link the expense to the savings ledger so the displayed balance drops immediately.
+      appData.transactions.unshift({id:expenseTransactionId,amount:-amount,note:'รายจ่าย: '+name,type:'expense',isSchoolDay:false,date:expenseDateLabel,dayKey:date,expenseId:record.id});
+      expenseRecords.unshift(record);
+      localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));
+      saveData();
+      renderExpenses();
+      showToast('บันทึกรายจ่ายแล้ว หักยอดเงิน '+amount.toLocaleString('th-TH')+' บาท');
       document.getElementById('expenseName').value='';document.getElementById('expenseAmount').value='';document.getElementById('expenseNote').value='';
     }
     async function deleteExpense(id) {
       if(!confirm('ต้องการลบรายจ่ายนี้ใช่ไหม?'))return;
       if(cloudSyncEnabled){const {error}=await supabaseClient.from('expense_records').delete().eq('user_id',currentUserId).eq('id',id);if(error){alert('ลบรายจ่ายไม่สำเร็จ: '+error.message);return;}}
-      expenseRecords=expenseRecords.filter(x=>x.id!==id);localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));renderExpenses();showToast('ลบรายจ่ายแล้ว');
+      const deletedExpense=expenseRecords.find(x=>x.id===id);
+      expenseRecords=expenseRecords.filter(x=>x.id!==id);
+      // Remove the linked deduction too, restoring the balance when an expense is deleted.
+      appData.transactions=appData.transactions.filter(t=>t.expenseId!==id && t.id!=='expense-'+id);
+      localStorage.setItem(EXPENSE_RECORD_KEY,JSON.stringify(expenseRecords));
+      saveData();
+      renderExpenses();
+      showToast('ลบรายจ่ายแล้ว'+(deletedExpense?' คืนยอดเงิน '+Number(deletedExpense.amount).toLocaleString('th-TH')+' บาท':''));
     }
     function renderExpenses() {
       const startEl=document.getElementById('expenseDate');if(startEl&&!startEl.value)startEl.value=localDateString();
@@ -1850,7 +1796,8 @@
       const ai=document.getElementById('expenseAiResult');if(ai&&!rows.length){ai.classList.remove('show');ai.textContent='';}
     }
     async function analyzeExpenses() {
-      if(!supabaseClient||!currentUserId){alert('กรุณาเข้าสู่ระบบก่อน');return;}
+      if(!supabaseClient){alert('ระบบวิเคราะห์ AI จะตั้งค่าใหม่ในขั้นตอนถัดไป');return;}
+      if(!currentUserId){const output=document.getElementById('expenseAiResult');output.classList.add('show');output.textContent='ระบบวิเคราะห์ AI ยังไม่พร้อมใช้งานในโหมดไม่เข้าสู่ระบบ จะตั้งค่าใหม่ในขั้นตอนถัดไป';return;}
       const {start,end}=getExpenseWeek();
       const btn=document.getElementById('analyzeExpensesBtn');const output=document.getElementById('expenseAiResult');
       btn.disabled=true;btn.textContent='กำลังวิเคราะห์...';output.classList.add('show');output.textContent='กำลังส่งข้อมูลรายจ่ายประจำสัปดาห์ให้ Gemini วิเคราะห์';
@@ -1978,7 +1925,6 @@
     render();
     renderFriendFinance();
     renderExpenses();
-    initializeCloudApp();
 </script>
 </body>
 </html>
